@@ -261,26 +261,29 @@
 
     const CATALOG = [
       { id: "p1", cat: "Perfumes", name: "Oud Royal Extrait (50ml)", desc: "Long-lasting 12-hour woody amber scent · Free tester included.", price: 2450, old: 3200, variants: ["30ml", "50ml", "100ml"], bg: "linear-gradient(135deg,#1e293b,#0f766e)", tag: "Best Seller" },
-      { id: "p2", cat: "Perfumes", name: "White Musk & Rose Oil", desc: "Pure alcohol-free attar roll-on · Daily office & prayer wear.", price: 1490, old: 1950, variants: ["12ml", "24ml"], bg: "linear-gradient(135deg,#4c1d95,#0f766e)", tag: "Top Rated" },
+      { id: "p2", cat: "Perfumes", name: "White Musk & Rose Attar", desc: "Pure alcohol-free attar roll-on · Daily office & prayer wear.", price: 1490, old: 1950, variants: ["12ml", "24ml"], bg: "linear-gradient(135deg,#4c1d95,#0f766e)", tag: "Top Rated" },
       { id: "p3", cat: "Clothing", name: "Embroidered 3-Piece Lawn Suit", desc: "Soft breathable summer lawn with chiffon dupatta · Unstitched / Stitched.", price: 3850, old: 4900, variants: ["Unstitched", "Small", "Medium", "Large"], bg: "linear-gradient(135deg,#9d174d,#be185d)", tag: "New Arrival" },
       { id: "p4", cat: "Clothing", name: "Nida Dubai Style Abaya + Hijab", desc: "Premium Korean Nida fabric with neat cuff embroidery.", price: 4200, old: 5500, variants: ["52", "54", "56", "58"], bg: "linear-gradient(135deg,#1e3a8a,#312e81)", tag: "Hot Deal" },
       { id: "p5", cat: "Watches", name: "Classic Steel Chronograph Watch", desc: "Water-resistant stainless steel strap + luxury gift box.", price: 3250, old: 4500, variants: ["Black Dial", "Blue Dial", "Silver"], bg: "linear-gradient(135deg,#0f172a,#334155)", tag: "Gift Ready" },
-      { id: "p6", cat: "Shoes", name: "Handcrafted Peshawari / Loafer", desc: "Genuine soft leather sole · Comfortable all-day cushioning.", price: 3600, old: 4600, variants: ["40", "41", "42", "43", "44"], bg: "linear-gradient(135deg,#78350f,#b45309)", tag: "Handmade" }
+      { id: "p6", cat: "Shoes", name: "Handcrafted Peshawari / Loafer", desc: "Genuine soft leather sole · Comfortable all-day cushioning.", price: 3600, old: 4600, variants: ["40", "41", "42", "43", "44"], bg: "linear-gradient(135deg,#78350f,#b45309)", tag: "Handmade" },
+      { id: "p7", cat: "Bakery & Food", name: "Belgian Chocolate Fudge Cake", desc: "Freshly baked custom cake with name message & gift box.", price: 2800, old: 3400, variants: ["1 Pound", "2 Pounds", "3 Pounds"], bg: "linear-gradient(135deg,#7c2d12,#c2410c)", tag: "Fresh Today" },
+      { id: "p8", cat: "Bakery & Food", name: "Family Special BBQ & Karahi Platter", desc: "Hot freshly prepared family deal · Fast local doorstep delivery.", price: 3450, old: 4100, variants: ["Half Deal", "Full Family Deal"], bg: "linear-gradient(135deg,#991b1b,#d97706)", tag: "Chef Special" }
     ];
 
     const selectedVariant = {};
     CATALOG.forEach(p => selectedVariant[p.id] = p.variants[0]);
 
     let activeCat = "All";
-    if (customNiche === "perfumes" || customNiche === "perfume") activeCat = "Perfumes";
+    if (customNiche === "perfumes" || customNiche === "perfume" || customNiche === "attar") activeCat = "Perfumes";
     if (customNiche === "clothing" || customNiche === "clothes" || customNiche === "abaya") activeCat = "Clothing";
-    if (customNiche === "watches" || customNiche === "watch") activeCat = "Watches";
+    if (customNiche === "watches" || customNiche === "watch" || customNiche === "jewelry") activeCat = "Watches";
     if (customNiche === "shoes") activeCat = "Shoes";
+    if (customNiche === "bakery" || customNiche === "food" || customNiche === "cakes") activeCat = "Bakery & Food";
 
     const cart = {};
 
     function renderCats() {
-      const cats = ["All", "Perfumes", "Clothing", "Watches", "Shoes"];
+      const cats = ["All", "Perfumes", "Clothing", "Watches", "Shoes", "Bakery & Food"];
       document.getElementById("catRow").innerHTML = cats.map(c =>
         `<button type="button" class="cat-btn ${c === activeCat ? "active" : ""}" data-c="${c}">${c}</button>`
       ).join("");

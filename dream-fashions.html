@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dream Fashions | Express WhatsApp Luxury Pret Store</title>
+  <meta name="description" content="Dream Fashions Lahore - Ready to Wear Luxury Pret, Formal Chiffon & Winter Dhanak Suits. Order in 15 seconds on WhatsApp with Cash on Delivery all over Pakistan." />
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --ink: #1c1917;
+      --muted: #6b625b;
+      --accent: #7c2d3b;
+      --accent-dark: #5c1f2a;
+      --gold: #b48a4e;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --border: #ebe4dc;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 88px;
+    }
+    .promo-strip {
+      background: var(--accent);
+      color: #fff;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      letter-spacing: 0.2px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: var(--ink);
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .cart-btn {
+      background: var(--ink);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #2c1318 0%, #5c1f2a 55%, #7c2d3b 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 24px 20px;
+      margin-bottom: 18px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .hero h1 {
+      font-size: 23px;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+    .hero p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.88);
+      max-width: 620px;
+    }
+    .cat-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .cat-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(28,25,23,0.04);
+    }
+    .art {
+      height: 155px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+    }
+    .art-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .tag {
+      background: rgba(255,255,255,0.2);
+      padding: 3px 9px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .sku {
+      opacity: 0.85;
+      font-family: monospace;
+    }
+    .art-title {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .desc {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .price {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    .old {
+      font-size: 12.5px;
+      color: #9c928a;
+      text-decoration: line-through;
+    }
+    .sizes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .size-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .size-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .btn-add {
+      flex: 1;
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-add.added {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-instant {
+      flex: 1;
+      border: 0;
+      background: var(--wa);
+      color: #fff;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .checkout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(28,25,23,0.05);
+    }
+    .checkout h2 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+    .checkout-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .cart-list {
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      background: var(--bg);
+      font-size: 13px;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-item:last-child { border-bottom: 0; }
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .qty-ctrl button {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .totals {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+    }
+    .tot-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+    }
+    .tot-final {
+      border-top: 1px solid var(--border);
+      margin-top: 6px;
+      padding-top: 8px;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    .btn-wa-big {
+      width: 100%;
+      border: 0;
+      background: var(--wa);
+      color: #fff;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-wa-big:hover { background: var(--wa-dark); }
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--ink);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 50;
+    }
+    .sticky-bar button {
+      background: var(--wa);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="promo-strip">
+    Dream Fashions Lahore | Cash on Delivery All Over Pakistan | Free Delivery Above Rs. 8,000
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-logo">DF</div>
+        <div>
+          <div class="brand-name">Dream Fashions</div>
+          <div class="brand-sub">Luxury Pret · Formal &amp; Casual Ready to Wear · Lahore</div>
+        </div>
+      </div>
+      <button type="button" class="cart-btn" onclick="document.getElementById('checkoutBox').scrollIntoView({behavior:'smooth'})">
+        Bag (<span id="navCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="badges">
+        <span class="badge">Ready to Wear Pret</span>
+        <span class="badge">Direct WhatsApp COD Checkout</span>
+        <span class="badge">Lahore &amp; All Pakistan Delivery</span>
+      </div>
+      <h1>Dream Fashions Express WhatsApp Catalog</h1>
+      <p>No sign-up, no long checkout forms. Select your stitched suit and size below, and send your confirmed Cash on Delivery order directly to Dream Fashions WhatsApp in 15 seconds.</p>
+    </section>
+
+    <div id="catRow" class="cat-row"></div>
+    <div id="grid" class="grid"></div>
+
+    <section id="checkoutBox" class="checkout">
+      <h2>Express WhatsApp Order Checkout</h2>
+      <p class="checkout-sub">Complete your delivery details below. One tap sends your full formatted order directly to Dream Fashions (+92 345 4204093).</p>
+
+      <div id="cartList" class="cart-list">No suit selected yet. Tap "+ Bag" or "Order Now" on any design above.</div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label>Customer Name *</label>
+          <input id="cName" type="text" placeholder="e.g., Ayesha / Fatima" />
+        </div>
+        <div class="field">
+          <label>City *</label>
+          <select id="cCity">
+            <option value="Lahore">Lahore (COD Rs. 200)</option>
+            <option value="Karachi">Karachi (COD Rs. 250)</option>
+            <option value="Islamabad / Rawalpindi">Islamabad / Rawalpindi (COD Rs. 250)</option>
+            <option value="Multan / Faisalabad">Multan / Faisalabad (COD Rs. 250)</option>
+            <option value="Other Pakistan City">Other City in Pakistan (COD Rs. 250)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Payment Option</label>
+          <select id="cPay">
+            <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="EasyPaisa / JazzCash">EasyPaisa / JazzCash</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Complete Delivery Address</label>
+          <input id="cAddr" type="text" placeholder="House, Street, Area" />
+        </div>
+      </div>
+
+      <div class="totals">
+        <div class="tot-row"><span>Items Subtotal</span><strong id="tSub">Rs. 0</strong></div>
+        <div class="tot-row"><span>Delivery Charges</span><strong id="tShip">Rs. 0</strong></div>
+        <div class="tot-row tot-final"><span>Total Payable</span><span id="tTotal">Rs. 0</span></div>
+      </div>
+
+      <button id="sendOrderBtn" type="button" class="btn-wa-big">Confirm Order on Dream Fashions WhatsApp &rarr;</button>
+    </section>
+
+    <div class="footer-note">
+      Dream Fashions · B-7 Iqbal Trade Center, Ewing Road, Lahore · Timings: 11:00 AM to 8:00 PM<br />
+      Sample Express WhatsApp Store Preview (Ready to customize with your real product photos &amp; prices)
+    </div>
+  </main>
+
+  <div class="sticky-bar">
+    <div>
+      <div style="font-size:11px;color:#d6d3d1;">Selected Order</div>
+      <div id="barSummary" style="font-size:15px;font-weight:800;">Rs. 0 (0 items)</div>
+    </div>
+    <button type="button" onclick="document.getElementById('checkoutBox').scrollIntoView({behavior:'smooth'})">
+      Order on WhatsApp &rarr;
+    </button>
+  </div>
+
+  <script>
+    const WA_NUMBER = "923454204093";
+
+    const PRODUCTS = [
+      {
+        id: "z208",
+        sku: "CODE: Z208",
+        cat: "Formal Pret",
+        name: "Chiffon Formal Suit Z208 (3-Piece Stitched)",
+        desc: "Hand-embellished chiffon formal shirt with matching silk inner, trouser, and embroidered dupatta.",
+        price: 7850,
+        old: 9500,
+        sizes: ["S", "M", "L", "XL"],
+        bg: "linear-gradient(135deg, #5c1f2a, #9d174d)",
+        tag: "Signature Formal"
+      },
+      {
+        id: "dhanak-shawl",
+        sku: "CODE: WP-104",
+        cat: "Winter Pret",
+        name: "Pure Dhanak 3-Piece Suit with Embroidered Shawl",
+        desc: "Warm pure Dhanak stitched 3-piece winter pret paired with a rich embroidered shawl.",
+        price: 6450,
+        old: 7900,
+        sizes: ["S", "M", "L", "XL"],
+        bg: "linear-gradient(135deg, #1e3a5f, #3b5998)",
+        tag: "Winter Best Seller"
+      },
+      {
+        id: "viscose-blue",
+        sku: "CODE: VP-212",
+        cat: "Winter Pret",
+        name: "Dark Blue Embroidered Shirt (Viscose Winter Pret)",
+        desc: "Fine neckline and sleeve embroidery on soft dark blue winter viscose fabric.",
+        price: 3850,
+        old: 4600,
+        sizes: ["XS", "S", "M", "L"],
+        bg: "linear-gradient(135deg, #0f172a, #1d4ed8)",
+        tag: "Daily Pret"
+      },
+      {
+        id: "linen-winter",
+        sku: "CODE: LN-305",
+        cat: "Winter Pret",
+        name: "Embroidered Linen 3-Piece Stitched Pret",
+        desc: "Soft winter linen shirt with intricate front embroidery, straight trouser, and printed shawl.",
+        price: 5400,
+        old: 6500,
+        sizes: ["S", "M", "L", "XL"],
+        bg: "linear-gradient(135deg, #3f6212, #166534)",
+        tag: "New Arrival"
+      },
+      {
+        id: "silk-maxi",
+        sku: "CODE: LX-401",
+        cat: "Luxury Pret",
+        name: "Flowing Silk Maxi Luxury Pret",
+        desc: "Graceful festive silk maxi stitched to perfection for dinners, dholki, and formal gatherings.",
+        price: 8900,
+        old: 10800,
+        sizes: ["S", "M", "L"],
+        bg: "linear-gradient(135deg, #78350f, #b45309)",
+        tag: "Festive Edit"
+      },
+      {
+        id: "casual-2pc",
+        sku: "CODE: CP-118",
+        cat: "Casual Pret",
+        name: "Embroidered Ready-to-Wear 2-Piece Pret",
+        desc: "Comfortable everyday stitched shirt and trouser with neat finishing and side pockets.",
+        price: 4200,
+        old: 5000,
+        sizes: ["XS", "S", "M", "L", "XL"],
+        bg: "linear-gradient(135deg, #4c1d95, #7e22ce)",
+        tag: "Everyday Pick"
+      }
+    ];
+
+    const selectedSize = {};
+    PRODUCTS.forEach(p => { selectedSize[p.id] = p.sizes[0]; });
+    const cart = {};
+    let activeCat = "All";
+
+    function renderCats() {
+      const cats = ["All", "Formal Pret", "Winter Pret", "Luxury Pret", "Casual Pret"];
+      const el = document.getElementById("catRow");
+      el.innerHTML = cats.map(c =>
+        `<button type="button" class="cat-btn ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`
+      ).join("");
+      el.querySelectorAll(".cat-btn").forEach(b => b.addEventListener("click", () => {
+        activeCat = b.getAttribute("data-cat");
+        renderCats();
+        renderGrid();
+      }));
+    }
+
+    function addToCart(id, jumpCheckout) {
+      const p = PRODUCTS.find(x => x.id === id);
+      const sz = selectedSize[id];
+      const key = id + "__" + sz;
+      if (!cart[key]) cart[key] = { product: p, size: sz, qty: 0 };
+      cart[key].qty += 1;
+      renderCart();
+      renderGrid();
+      if (jumpCheckout) {
+        document.getElementById("checkoutBox").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function changeQty(key, delta) {
+      if (!cart[key]) return;
+      cart[key].qty += delta;
+      if (cart[key].qty <= 0) delete cart[key];
+      renderCart();
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const list = activeCat === "All" ? PRODUCTS : PRODUCTS.filter(p => p.cat === activeCat);
+      const grid = document.getElementById("grid");
+      grid.innerHTML = list.map(p => {
+        const curSize = selectedSize[p.id];
+        const inBag = !!cart[p.id + "__" + curSize];
+        return `
+          <article class="card">
+            <div class="art" style="background:${p.bg}">
+              <div class="art-top">
+                <span class="tag">${p.tag}</span>
+                <span class="sku">${p.sku}</span>
+              </div>
+              <div class="art-title">${p.name}</div>
+            </div>
+            <div class="card-body">
+              <div class="desc">${p.desc}</div>
+              <div class="price-row">
+                <span class="price">Rs. ${p.price.toLocaleString()}</span>
+                <span class="old">Rs. ${p.old.toLocaleString()}</span>
+              </div>
+              <div class="sizes">
+                ${p.sizes.map(s => `<button type="button" class="size-btn ${s === curSize ? "active" : ""}" data-pid="${p.id}" data-sz="${s}">${s}</button>`).join("")}
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn-add ${inBag ? "added" : ""}" data-add="${p.id}">${inBag ? "Added (+1)" : "+ Add to Bag"}</button>
+                <button type="button" class="btn-instant" data-buy="${p.id}">Order Now</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".size-btn").forEach(b => b.addEventListener("click", () => {
+        selectedSize[b.getAttribute("data-pid")] = b.getAttribute("data-sz");
+        renderGrid();
+      }));
+      grid.querySelectorAll(".btn-add").forEach(b => b.addEventListener("click", () => addToCart(b.getAttribute("data-add"), false)));
+      grid.querySelectorAll(".btn-instant").forEach(b => b.addEventListener("click", () => addToCart(b.getAttribute("data-buy"), true)));
+    }
+
+    function getShipping(sub) {
+      if (sub === 0) return 0;
+      if (sub >= 8000) return 0;
+      return document.getElementById("cCity").value === "Lahore" ? 200 : 250;
+    }
+
+    function renderCart() {
+      const keys = Object.keys(cart);
+      let count = 0;
+      let sub = 0;
+      keys.forEach(k => {
+        count += cart[k].qty;
+        sub += cart[k].qty * cart[k].product.price;
+      });
+      const ship = getShipping(sub);
+      const total = sub + ship;
+
+      document.getElementById("navCount").textContent = count;
+      document.getElementById("tSub").textContent = "Rs. " + sub.toLocaleString();
+      document.getElementById("tShip").textContent = ship === 0 && sub > 0 ? "FREE" : "Rs. " + ship.toLocaleString();
+      document.getElementById("tTotal").textContent = "Rs. " + total.toLocaleString();
+      document.getElementById("barSummary").textContent = `Rs. ${total.toLocaleString()} (${count} ${count === 1 ? "item" : "items"})`;
+
+      const box = document.getElementById("cartList");
+      if (keys.length === 0) {
+        box.innerHTML = "No suit selected yet. Tap '+ Add to Bag' or 'Order Now' on any design above.";
+        return;
+      }
+      box.innerHTML = keys.map(k => {
+        const it = cart[k];
+        return `
+          <div class="cart-item">
+            <div>
+              <strong>${it.product.name}</strong><br />
+              <span style="font-size:12px;color:#6b625b;">Size: ${it.size} · Rs. ${(it.product.price * it.qty).toLocaleString()}</span>
+            </div>
+            <div class="qty-ctrl">
+              <button type="button" data-k="${k}" data-d="-1">-</button>
+              <strong>${it.qty}</strong>
+              <button type="button" data-k="${k}" data-d="1">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      box.querySelectorAll(".qty-ctrl button").forEach(b => b.addEventListener("click", () => {
+        changeQty(b.getAttribute("data-k"), parseInt(b.getAttribute("data-d"), 10));
+      }));
+    }
+
+    document.getElementById("cCity").addEventListener("change", renderCart);
+
+    document.getElementById("sendOrderBtn").addEventListener("click", () => {
+      const keys = Object.keys(cart);
+      if (keys.length === 0) {
+        alert("Please select at least 1 suit first!");
+        return;
+      }
+      const name = (document.getElementById("cName").value || "Customer").trim();
+      const city = document.getElementById("cCity").value;
+      const pay = document.getElementById("cPay").value;
+      const addr = (document.getElementById("cAddr").value || "Will share on WhatsApp").trim();
+
+      let sub = 0;
+      const lines = keys.map((k, idx) => {
+        const it = cart[k];
+        const lineTot = it.product.price * it.qty;
+        sub += lineTot;
+        return `${idx + 1}. ${it.product.name} (${it.product.sku}) | Size: ${it.size} | Qty: ${it.qty} = Rs. ${lineTot.toLocaleString()}`;
+      });
+      const ship = getShipping(sub);
+      const total = sub + ship;
+
+      const msg = [
+        "Assalam o Alaikum Dream Fashions! New Express Order:",
+        "",
+        ...lines,
+        "",
+        `Subtotal: Rs. ${sub.toLocaleString()}`,
+        `Delivery: ${ship === 0 ? "FREE" : "Rs. " + ship}`,
+        `Total Payable: Rs. ${total.toLocaleString()}`,
+        "",
+        `Name: ${name}`,
+        `City: ${city}`,
+        `Payment: ${pay}`,
+        `Address: ${addr}`
+      ].join("\n");
+
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    });
+
+    renderCats();
+    renderGrid();
+    renderCart();
+  </script>
+</body>
+</html>

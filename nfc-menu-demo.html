@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NFC Smart Digital Menu | Tap &amp; Order Demo</title>
+  <meta name="description" content="Instant Tap-to-Open NFC & QR Digital Restaurant Menu with 1-tap WhatsApp Table/Delivery Order and Google Review button." />
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #181c24;
+      --surface: #222834;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --wa: #16a34a;
+      --border: #2a3241;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      padding-bottom: 92px;
+    }
+    .top-bar {
+      background: linear-gradient(90deg, #b45309, #d97706);
+      color: #fff;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15,17,21,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #ea580c);
+      color: #111;
+      font-weight: 900;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .b-title { font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .b-sub { font-size: 11px; color: var(--muted); }
+    .pill-btn {
+      background: var(--accent);
+      color: #111;
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .qa {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .qa span { display: block; font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+    .search-box {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+    .cat {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .cat.active {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+    }
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .item-info { min-width: 0; flex: 1; }
+    .tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(245,158,11,0.15);
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .item-name { font-size: 15px; font-weight: 800; margin-bottom: 3px; }
+    .item-desc { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .item-price { font-size: 15px; font-weight: 900; color: var(--accent); }
+    .add-box { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn-add {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .order-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .order-card h2 { font-size: 16px; margin-bottom: 4px; }
+    .order-sub { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .mode-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      border-color: var(--accent);
+      background: rgba(245,158,11,0.16);
+      color: var(--accent);
+    }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .summary {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .s-row { display: flex; justify-content: space-between; padding: 3px 0; }
+    .s-tot { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 7px; font-size: 16px; font-weight: 900; color: var(--accent); }
+    .wa-btn {
+      width: 100%;
+      border: 0;
+      background: var(--wa);
+      color: #fff;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .sticky {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #141820;
+      border-top: 1px solid var(--border);
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 50;
+    }
+    .sticky button {
+      background: var(--wa);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .powered {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">NFC Smart Digital Menu | Tap Card -> Full Menu &amp; Instant Order</div>
+
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div id="avatar" class="avatar">R</div>
+        <div style="min-width:0;">
+          <div id="shopName" class="b-title">Royal Spice BBQ &amp; Cafe</div>
+          <div id="shopCity" class="b-sub">Dine-In Table Menu · Home Delivery</div>
+        </div>
+      </div>
+      <button type="button" class="pill-btn" onclick="document.getElementById('orderBox').scrollIntoView({behavior:'smooth'})">
+        Order (<span id="topCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="quick-actions">
+      <a id="callLink" href="tel:+923001234567" class="qa">Call Us<span>Direct Line</span></a>
+      <a id="waDirect" href="#" target="_blank" rel="noopener" class="qa">WhatsApp<span>Quick Chat</span></a>
+      <a href="#orderBox" class="qa">5-Star Review<span>Google Maps</span></a>
+    </div>
+
+    <input id="searchInput" class="search-box" type="search" placeholder="Search Biryani, Karahi, Pizza, Chai..." />
+    <div id="catRow" class="cats"></div>
+    <div id="menuList" class="menu-list"></div>
+
+    <section id="orderBox" class="order-card">
+      <h2>Send Order to Kitchen / Delivery</h2>
+      <p class="order-sub">Select Table Dine-In or Home Delivery and tap WhatsApp to confirm in 5 seconds.</p>
+
+      <div class="mode-row">
+        <button id="mDine" type="button" class="mode-btn active">Dine-In (Table)</button>
+        <button id="mDel" type="button" class="mode-btn">Home Delivery</button>
+      </div>
+
+      <div class="field">
+        <label id="detailLabel">Table Number *</label>
+        <input id="detailInput" type="text" placeholder="e.g., Table 4" />
+      </div>
+      <div class="field">
+        <label>Your Name / Special Note (Optional)</label>
+        <input id="noteInput" type="text" placeholder="e.g., Less spicy, extra raita" />
+      </div>
+
+      <div class="summary">
+        <div class="s-row"><span>Items</span><strong id="sItems">0</strong></div>
+        <div class="s-row s-tot"><span>Total Bill</span><span id="sTotal">Rs. 0</span></div>
+      </div>
+
+      <button id="sendBtn" type="button" class="wa-btn">Send Order on WhatsApp &rarr;</button>
+    </section>
+
+    <div class="powered">Powered by Kinetix Digital · Smart NFC &amp; QR Menu Cards</div>
+  </main>
+
+  <div class="sticky">
+    <div>
+      <div style="font-size:11px;color:#94a3b8;">Selected Items</div>
+      <div id="barTxt" style="font-size:15px;font-weight:900;">Rs. 0 (0 items)</div>
+    </div>
+    <button type="button" onclick="document.getElementById('orderBox').scrollIntoView({behavior:'smooth'})">
+      Confirm Order &rarr;
+    </button>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const shop = (params.get("shop") || "Royal Spice BBQ & Cafe").trim();
+    const city = (params.get("city") || "Lahore · Open 12 PM - 2 AM").trim();
+    const wa = (params.get("wa") || "923001234567").replace(/[^0-9]/g, "");
+
+    document.title = shop + " | NFC Smart Menu";
+    document.getElementById("shopName").textContent = shop;
+    document.getElementById("shopCity").textContent = city;
+    document.getElementById("avatar").textContent = shop.charAt(0).toUpperCase();
+    document.getElementById("callLink").href = "tel:+" + wa;
+    document.getElementById("waDirect").href = "https://wa.me/" + wa;
+
+    const MENU = [
+      { id: "m1", cat: "Deals", tag: "Best Seller", name: "Family BBQ & Karahi Platter", desc: "Full Chicken Karahi, 4 Seekh Kabab, 1 Malai Boti, 4 Naan & 1.5L Drink.", price: 3450 },
+      { id: "m2", cat: "Deals", tag: "Student Deal", name: "2 Zinger Burgers + Fries + 2 Drinks", desc: "Crispy spicy zinger fillets with garlic mayo and regular drinks.", price: 1190 },
+      { id: "m3", cat: "Karahi & BBQ", tag: "Chef Special", name: "Chicken Shinwari Karahi (Full)", desc: "Fresh desi tomato & black pepper karahi cooked live on high flame.", price: 1850 },
+      { id: "m4", cat: "Karahi & BBQ", tag: "Popular", name: "Chicken Malai Boti (12 Pcs)", desc: "Creamy charcoal-grilled boneless boti served with mint chutney.", price: 950 },
+      { id: "m5", cat: "Biryani", tag: "Spicy", name: "Special Chicken Sindhi Biryani (Full)", desc: "Long-grain basmati rice layered with spiced chicken, served with raita.", price: 480 },
+      { id: "m6", cat: "Pizza & Burgers", tag: "Cheesy", name: "Crown Crust Large Pizza (13 inch)", desc: "Loaded with seekh kabab crust, grilled chicken, olives & mozzarella.", price: 1750 },
+      { id: "m7", cat: "Pizza & Burgers", tag: "Crispy", name: "Double Patty Smash Beef Burger", desc: "Juicy smashed beef patties, cheddar cheese & signature sauce + fries.", price: 890 },
+      { id: "m8", cat: "Chai & Drinks", tag: "Fresh", name: "Doodh Patti / Matka Chai", desc: "Slow-brewed cardamom doodh patti served piping hot.", price: 180 },
+      { id: "m9", cat: "Chai & Drinks", tag: "Chilled", name: "Mint Margarita", desc: "Refreshing crushed ice lemon & fresh mint cooler.", price: 290 }
+    ];
+
+    let activeCat = "All";
+    let mode = "Dine-In (Table)";
+    const cart = {};
+
+    function renderCats() {
+      const cats = ["All", "Deals", "Karahi & BBQ", "Biryani", "Pizza & Burgers", "Chai & Drinks"];
+      const row = document.getElementById("catRow");
+      row.innerHTML = cats.map(c =>
+        `<button type="button" class="cat ${c === activeCat ? "active" : ""}" data-c="${c}">${c}</button>`
+      ).join("");
+      row.querySelectorAll(".cat").forEach(b => b.addEventListener("click", () => {
+        activeCat = b.getAttribute("data-c");
+        renderCats();
+        renderMenu();
+      }));
+    }
+
+    function updateQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      renderMenu();
+      renderSummary();
+    }
+
+    function renderMenu() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const list = MENU.filter(m => {
+        const matchCat = activeCat === "All" || m.cat === activeCat;
+        const matchQ = !q || m.name.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      const el = document.getElementById("menuList");
+      el.innerHTML = list.map(m => {
+        const qty = cart[m.id] || 0;
+        const ctrl = qty === 0
+          ? `<button type="button" class="btn-add" data-add="${m.id}">+ Add</button>`
+          : `<button type="button" class="qty-btn" data-dec="${m.id}">-</button><strong>${qty}</strong><button type="button" class="qty-btn" data-add="${m.id}">+</button>`;
+        return `
+          <div class="item">
+            <div class="item-info">
+              <span class="tag">${m.tag}</span>
+              <div class="item-name">${m.name}</div>
+              <div class="item-desc">${m.desc}</div>
+              <div class="item-price">Rs. ${m.price.toLocaleString()}</div>
+            </div>
+            <div class="add-box">${ctrl}</div>
+          </div>
+        `;
+      }).join("") || `<div style="text-align:center;color:#94a3b8;padding:24px;">No dish found.</div>`;
+
+      el.querySelectorAll("[data-add]").forEach(b => b.addEventListener("click", () => updateQty(b.getAttribute("data-add"), 1)));
+      el.querySelectorAll("[data-dec]").forEach(b => b.addEventListener("click", () => updateQty(b.getAttribute("data-dec"), -1)));
+    }
+
+    function renderSummary() {
+      let count = 0;
+      let total = 0;
+      Object.keys(cart).forEach(id => {
+        const m = MENU.find(x => x.id === id);
+        if (m) {
+          count += cart[id];
+          total += cart[id] * m.price;
+        }
+      });
+      document.getElementById("topCount").textContent = count;
+      document.getElementById("sItems").textContent = count;
+      document.getElementById("sTotal").textContent = "Rs. " + total.toLocaleString();
+      document.getElementById("barTxt").textContent = `Rs. ${total.toLocaleString()} (${count} items)`;
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderMenu);
+
+    document.getElementById("mDine").addEventListener("click", () => {
+      mode = "Dine-In (Table)";
+      document.getElementById("mDine").classList.add("active");
+      document.getElementById("mDel").classList.remove("active");
+      document.getElementById("detailLabel").textContent = "Table Number *";
+      document.getElementById("detailInput").placeholder = "e.g., Table 4";
+    });
+    document.getElementById("mDel").addEventListener("click", () => {
+      mode = "Home Delivery";
+      document.getElementById("mDel").classList.add("active");
+      document.getElementById("mDine").classList.remove("active");
+      document.getElementById("detailLabel").textContent = "Delivery Address *";
+      document.getElementById("detailInput").placeholder = "House / Street / Area";
+    });
+
+    document.getElementById("sendBtn").addEventListener("click", () => {
+      const ids = Object.keys(cart);
+      if (!ids.length) {
+        alert("Please add at least 1 menu item first!");
+        return;
+      }
+      const detail = (document.getElementById("detailInput").value || "Not specified").trim();
+      const note = (document.getElementById("noteInput").value || "None").trim();
+      let total = 0;
+      const lines = ids.map((id, i) => {
+        const m = MENU.find(x => x.id === id);
+        const sub = m.price * cart[id];
+        total += sub;
+        return `${i + 1}. ${m.name} x${cart[id]} = Rs. ${sub.toLocaleString()}`;
+      });
+      const msg = [
+        `Assalam o Alaikum ${shop}! New NFC Menu Order:`,
+        `Mode: ${mode}`,
+        `Table / Address: ${detail}`,
+        "",
+        ...lines,
+        "",
+        `Total Bill: Rs. ${total.toLocaleString()}`,
+        `Note: ${note}`
+      ].join("\n");
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    });
+
+    renderCats();
+    renderMenu();
+    renderSummary();
+  </script>
+</body>
+</html>

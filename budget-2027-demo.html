@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Smart Budget &amp; Business Profit Tracker | Live Interactive Sheet Preview</title>
+  <meta name="description" content="Interactive 2027 Google Sheets & Excel Dashboard for Small Businesses, Freelancers, Couples & Students. Zero monthly software fees." />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --green: #16a34a;
+      --red: #dc2626;
+      --amber: #d97706;
+      --blue: #2563eb;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 50px;
+    }
+    .topbar {
+      background: #0b132b;
+      color: #fff;
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 14px;
+    }
+    .header-card {
+      background: linear-gradient(135deg, #0b132b 0%, #134e4a 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: rgba(16,185,129,0.22);
+      border: 1px solid rgba(16,185,129,0.45);
+      color: #a7f3d0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .header-card h1 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+    .header-card p { font-size: 13px; color: rgba(255,255,255,0.84); max-width: 560px; }
+    .mode-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .mode-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+    }
+    .kpi-lbl { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .kpi-val { font-size: 22px; font-weight: 900; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 780px) {
+      .grid-2 { grid-template-columns: 1.25fr 0.75fr; }
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .panel h2 { font-size: 15.5px; font-weight: 800; margin-bottom: 4px; }
+    .panel-sub { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left;
+      font-size: 11.5px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding: 7px 6px;
+    }
+    td { padding: 8px 6px; border-bottom: 1px solid #f1f5f9; }
+    .num-input {
+      width: 105px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    .chart-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .legend { width: 100%; display: grid; gap: 7px; font-size: 12.5px; }
+    .leg-row { display: flex; justify-content: space-between; align-items: center; }
+    .cta-card {
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .cta-card h3 { font-size: 16.5px; font-weight: 800; color: #064e3b; margin-bottom: 3px; }
+    .cta-card p { font-size: 12.5px; color: #065f46; max-width: 560px; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      border: 0;
+      border-radius: 11px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-wa { background: var(--green); color: #fff; }
+    .btn-sec { background: #fff; color: #065f46; border: 1px solid #6ee7b7; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    2027 Interactive Google Sheets &amp; Excel Dashboard Preview | Built by Kinetix Digital | Zero Monthly Software Rent
+  </div>
+
+  <main class="wrap">
+    <section class="header-card">
+      <div>
+        <span class="pill">Live Interactive Preview (Edit Any Number Below)</span>
+        <h1 id="sheetTitle">2027 Business Cashflow &amp; Profit Tracker</h1>
+        <p id="sheetSub">Try editing any monthly income or expense cell below. Your Profit, Savings %, Tax Reserve, and Donut Chart update automatically, just like the delivered Google Sheet &amp; Excel file.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <select id="curSelect" style="padding:9px 12px;border-radius:10px;border:0;font-weight:700;font-size:13px;">
+          <option value="GBP">UK GBP (£)</option>
+          <option value="USD">US USD ($)</option>
+          <option value="PKR">Pakistan PKR (Rs.)</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="mode-pills" id="modePills"></div>
+
+    <section class="kpis">
+      <div class="kpi">
+        <div class="kpi-lbl" id="lblIncome">Monthly Revenue / Income</div>
+        <div class="kpi-val" id="valIncome" style="color:var(--blue);">£0</div>
+        <div class="kpi-sub">Auto-calculated total</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Total Monthly Expenses</div>
+        <div class="kpi-val" id="valExpense" style="color:var(--red);">£0</div>
+        <div class="kpi-sub" id="subExpPct">0% of income</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl" id="lblProfit">Net Profit / Savings</div>
+        <div class="kpi-val" id="valProfit" style="color:var(--green);">£0</div>
+        <div class="kpi-sub" id="subSavePct">0% margin</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl" id="lblReserve">20% Tax / Emergency Reserve</div>
+        <div class="kpi-val" id="valReserve" style="color:var(--amber);">£0</div>
+        <div class="kpi-sub" id="subAnnual">12-Month Net Projection: £0</div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="panel">
+        <h2>Interactive Monthly Sheet (Try Typing Your Numbers!)</h2>
+        <p class="panel-sub">Click any amount box to test live auto-calculations.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Type</th>
+              <th style="text-align:right;">Monthly Amount</th>
+            </tr>
+          </thead>
+          <tbody id="rowsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>Live Expense Breakdown</h2>
+        <p class="panel-sub">Updates instantly as you edit values.</p>
+        <div class="chart-box">
+          <svg id="donutSvg" width="190" height="190" viewBox="0 0 200 200"></svg>
+          <div id="legendBox" class="legend"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-card">
+      <div>
+        <h3 id="ctaTitle">Want This 2027 Tracker Customized With Your Business Name?</h3>
+        <p id="ctaDesc">Includes 12 Monthly Tabs (Jan-Dec 2027), Annual Summary Dashboard, Auto Charts, Expense Log, and Tax Reserve Estimator in Google Sheets &amp; Excel. One-time payment, zero monthly subscription.</p>
+      </div>
+      <div class="cta-actions">
+        <button id="exportCsvBtn" type="button" class="btn btn-sec">Download Sample CSV</button>
+        <a id="orderBtn" href="https://hasi4.github.io/downloads/Kinetix_2027_Budget_Profit_Tracker.xlsx" class="btn btn-wa">Download Sample Excel Sheet</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const customBiz = (params.get("biz") || "").trim();
+    const initCur = (params.get("cur") || "GBP").toUpperCase();
+    const initMode = (params.get("mode") || "business").toLowerCase();
+
+    const CURRENCIES = {
+      GBP: { sym: "£", mult: 1 },
+      USD: { sym: "$", mult: 1.25 },
+      PKR: { sym: "Rs. ", mult: 100 }
+    };
+
+    const TEMPLATES = {
+      business: {
+        label: "Small Business Cashflow",
+        title: "2027 Small Business Cashflow & Profit Tracker",
+        incomeLabel: "Monthly Business Revenue",
+        profitLabel: "Net Monthly Profit",
+        reserveLabel: "20% HMRC / Tax Reserve",
+        rows: [
+          { name: "Client Jobs / Service Sales", type: "income", val: 4800, color: "#2563eb" },
+          { name: "Repeat / Retainer Clients", type: "income", val: 1400, color: "#0ea5e9" },
+          { name: "Materials / Stock / Supplies", type: "expense", val: 1250, color: "#0f766e" },
+          { name: "Fuel / Van / Travel", type: "expense", val: 480, color: "#f59e0b" },
+          { name: "Rent / Workshop / Utilities", type: "expense", val: 750, color: "#6366f1" },
+          { name: "Marketing / Software / Phone", type: "expense", val: 260, color: "#ec4899" },
+          { name: "Insurance / Misc Costs", type: "expense", val: 220, color: "#ef4444" }
+        ]
+      },
+      freelancer: {
+        label: "Freelancer / Sole Trader",
+        title: "2027 Freelancer Income & Tax Tracker",
+        incomeLabel: "Monthly Client Income",
+        profitLabel: "Net Take-Home",
+        reserveLabel: "20% Tax Pot Reserve",
+        rows: [
+          { name: "Main Freelance Projects", type: "income", val: 3200, color: "#2563eb" },
+          { name: "Side Retainers / Digital Sales", type: "income", val: 750, color: "#0ea5e9" },
+          { name: "Rent & Home Office Bills", type: "expense", val: 950, color: "#0f766e" },
+          { name: "Groceries & Living", type: "expense", val: 450, color: "#f59e0b" },
+          { name: "Software, Internet & Gear", type: "expense", val: 180, color: "#6366f1" },
+          { name: "Transport & Dining", type: "expense", val: 240, color: "#ec4899" }
+        ]
+      },
+      personal: {
+        label: "Personal / Couple Budget",
+        title: "2027 Monthly Household Budget Planner",
+        incomeLabel: "Monthly Net Salary",
+        profitLabel: "Monthly Savings",
+        reserveLabel: "Emergency Fund Goal (20%)",
+        rows: [
+          { name: "Primary Salary", type: "income", val: 3400, color: "#2563eb" },
+          { name: "Secondary / Side Income", type: "income", val: 600, color: "#0ea5e9" },
+          { name: "Rent / Mortgage & Bills", type: "expense", val: 1350, color: "#0f766e" },
+          { name: "Groceries & Household", type: "expense", val: 520, color: "#f59e0b" },
+          { name: "Transport / Fuel", type: "expense", val: 260, color: "#6366f1" },
+          { name: "Dining, Subscriptions & Fun", type: "expense", val: 340, color: "#ec4899" },
+          { name: "Debt / EMI Repayment", type: "expense", val: 280, color: "#ef4444" }
+        ]
+      },
+      shop: {
+        label: "Pakistan Shop Hisaab-Kitaab",
+        title: "2027 Shop Hisaab-Kitaab & Profit Dashboard",
+        incomeLabel: "Total Monthly Sales",
+        profitLabel: "Asli Net Munafa (Profit)",
+        reserveLabel: "Backup / Stock Reserve (20%)",
+        rows: [
+          { name: "Cash & COD Daily Sales", type: "income", val: 3500, color: "#2563eb" },
+          { name: "Wholesale / Online Orders", type: "income", val: 1500, color: "#0ea5e9" },
+          { name: "Maal / Stock Purchase", type: "expense", val: 2100, color: "#0f766e" },
+          { name: "Dukaan Rent & Bijli Bill", type: "expense", val: 650, color: "#f59e0b" },
+          { name: "Staff Salary & Delivery", type: "expense", val: 550, color: "#6366f1" },
+          { name: "Ads & Packaging Cost", type: "expense", val: 220, color: "#ec4899" }
+        ]
+      }
+    };
+
+    let currentCur = CURRENCIES[initCur] ? initCur : "GBP";
+    let currentMode = TEMPLATES[initMode] ? initMode : "business";
+    let activeRows = [];
+
+    document.getElementById("curSelect").value = currentCur;
+
+    function fmt(n) {
+      const sym = CURRENCIES[currentCur].sym;
+      return sym + Math.round(n).toLocaleString();
+    }
+
+    function loadMode(mode) {
+      currentMode = mode;
+      const t = TEMPLATES[mode];
+      const mult = CURRENCIES[currentCur].mult;
+      activeRows = t.rows.map(r => ({ ...r, val: Math.round(r.val * mult) }));
+      document.getElementById("sheetTitle").textContent = customBiz ? `${customBiz} - ${t.title}` : t.title;
+      document.getElementById("lblIncome").textContent = t.incomeLabel;
+      document.getElementById("lblProfit").textContent = t.profitLabel;
+      document.getElementById("lblReserve").textContent = t.reserveLabel;
+      renderModePills();
+      renderTable();
+      recalc();
+    }
+
+    function renderModePills() {
+      const el = document.getElementById("modePills");
+      el.innerHTML = Object.keys(TEMPLATES).map(k =>
+        `<button type="button" class="mode-btn ${k === currentMode ? "active" : ""}" data-m="${k}">${TEMPLATES[k].label}</button>`
+      ).join("");
+      el.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => loadMode(b.getAttribute("data-m"))));
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("rowsBody");
+      tbody.innerHTML = activeRows.map((r, i) => `
+        <tr>
+          <td><span class="dot" style="background:${r.color}"></span><strong>${r.name}</strong></td>
+          <td style="color:${r.type === "income" ? "#2563eb" : "#dc2626"};font-weight:700;font-size:12px;text-transform:uppercase;">${r.type}</td>
+          <td style="text-align:right;">
+            <input type="number" class="num-input" data-idx="${i}" value="${r.val}" min="0" />
+          </td>
+        </tr>
+      `).join("");
+      tbody.querySelectorAll(".num-input").forEach(inp => {
+        inp.addEventListener("input", () => {
+          const i = parseInt(inp.getAttribute("data-idx"), 10);
+          activeRows[i].val = Math.max(0, parseFloat(inp.value) || 0);
+          recalc();
+        });
+      });
+    }
+
+    function recalc() {
+      const inc = activeRows.filter(r => r.type === "income").reduce((a, b) => a + b.val, 0);
+      const exps = activeRows.filter(r => r.type === "expense");
+      const expTotal = exps.reduce((a, b) => a + b.val, 0);
+      const net = inc - expTotal;
+      const reserve = Math.max(0, net * 0.2);
+
+      document.getElementById("valIncome").textContent = fmt(inc);
+      document.getElementById("valExpense").textContent = fmt(expTotal);
+      document.getElementById("valProfit").textContent = fmt(net);
+      document.getElementById("valProfit").style.color = net >= 0 ? "var(--green)" : "var(--red)";
+      document.getElementById("valReserve").textContent = fmt(reserve);
+
+      const expPct = inc > 0 ? Math.round((expTotal / inc) * 100) : 0;
+      const savePct = inc > 0 ? Math.round((net / inc) * 100) : 0;
+      document.getElementById("subExpPct").textContent = `${expPct}% of total income`;
+      document.getElementById("subSavePct").textContent = `${savePct}% net margin`;
+      document.getElementById("subAnnual").textContent = `12-Month Net Projection: ${fmt(net * 12)}`;
+
+      // Render SVG Donut
+      const svg = document.getElementById("donutSvg");
+      const radius = 72;
+      const circ = 2 * Math.PI * radius;
+      let offset = 0;
+      const slices = exps.map(e => {
+        const frac = expTotal > 0 ? e.val / expTotal : 0;
+        const dash = frac * circ;
+        const seg = `<circle cx="100" cy="100" r="${radius}" fill="none" stroke="${e.color}" stroke-width="26" stroke-dasharray="${dash} ${circ}" stroke-dashoffset="${-offset}" transform="rotate(-90 100 100)" />`;
+        offset += dash;
+        return seg;
+      }).join("");
+      svg.innerHTML = `
+        <circle cx="100" cy="100" r="${radius}" fill="none" stroke="#e2e8f0" stroke-width="26" />
+        ${slices}
+        <text x="100" y="96" text-anchor="middle" font-size="13" fill="#64748b" font-weight="700">Expenses</text>
+        <text x="100" y="116" text-anchor="middle" font-size="16" fill="#0f172a" font-weight="900">${fmt(expTotal)}</text>
+      `;
+
+      document.getElementById("legendBox").innerHTML = exps.map(e => {
+        const p = expTotal > 0 ? Math.round((e.val / expTotal) * 100) : 0;
+        return `<div class="leg-row"><span><span class="dot" style="background:${e.color}"></span>${e.name}</span><strong>${fmt(e.val)} (${p}%)</strong></div>`;
+      }).join("");
+    }
+
+    document.getElementById("curSelect").addEventListener("change", (e) => {
+      currentCur = e.target.value;
+      loadMode(currentMode);
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const lines = ["Category,Type,Monthly Amount (" + currentCur + ")"];
+      activeRows.forEach(r => lines.push(`"${r.name}",${r.type},${r.val}`));
+      const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `Kinetix_2027_${currentMode}_${currentCur}.csv`;
+      a.click();
+    });
+
+    loadMode(currentMode);
+  </script>
+</body>
+</html>

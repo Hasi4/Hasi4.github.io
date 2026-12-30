@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maria Shawl Quetta | Authentic Kashmiri Pashmina Pech Shawls</title>
+  <meta name="description" content="Maria Shawl Quetta - Authentic Lightweight Premium Pashmina Kashmiri Pech Shawls (90x45 inch). Free Delivery all over Pakistan. Advance Payment orders directly on WhatsApp." />
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
+  <script src="firebase-config.js"></script>
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #ffffff;
+      --ink: #1e1513;
+      --muted: #6c5d57;
+      --maroon: #6e141d;
+      --maroon-dark: #4e0c13;
+      --gold: #c6973f;
+      --gold-soft: #f6eedf;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --danger: #dc2626;
+      --border: #e8ded1;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 94px;
+    }
+    .promo-bar {
+      background: var(--maroon);
+      color: #fff;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      letter-spacing: 0.2px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      box-shadow: 0 3px 10px rgba(110, 20, 29, 0.18);
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--maroon);
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bag-btn {
+      background: var(--maroon);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .admin-pill {
+      background: var(--gold-soft);
+      color: var(--maroon);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 14px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #3b090f 0%, #6e141d 60%, #8b242f 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    @media (min-width: 740px) {
+      .hero { grid-template-columns: 1.3fr 0.7fr; padding: 28px 30px; }
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      background: rgba(198, 151, 63, 0.28);
+      border: 1px solid rgba(255, 226, 168, 0.45);
+      color: #fde8be;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 14px;
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hero-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .hero-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .hero-gallery img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 226, 168, 0.35);
+      cursor: zoom-in;
+    }
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--maroon);
+      color: #fff;
+      border-color: var(--maroon);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 3px 14px rgba(30, 21, 19, 0.05);
+    }
+    .card.sold-out { opacity: 0.78; }
+    .photo-box {
+      position: relative;
+      background: #efe7dc;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .photo-box:hover img { transform: scale(1.02); }
+    .photo-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(110, 20, 29, 0.92);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .sold-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(220, 38, 38, 0.94);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .zoom-chip {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .color-count-chip {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--maroon);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .card-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+    .meta-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .card-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .specs-box {
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .color-section-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .color-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .swatch-btn.active {
+      border-color: var(--maroon);
+      background: var(--gold-soft);
+      color: var(--maroon);
+      font-weight: 700;
+    }
+    .swatch-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .price {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--maroon);
+    }
+    .free-del-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #15803d;
+      background: #dcfce7;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .btn-bag {
+      flex: 1;
+      border: 1.5px solid var(--maroon);
+      background: #fff;
+      color: var(--maroon);
+      padding: 10px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-bag.added { background: var(--maroon); color: #fff; }
+    .btn-order {
+      flex: 1;
+      border: 0;
+      background: var(--wa);
+      color: #fff;
+      padding: 10px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-order:disabled, .btn-bag:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .checkout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(30, 21, 19, 0.06);
+    }
+    .checkout h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      color: var(--maroon);
+      margin-bottom: 4px;
+    }
+    .checkout-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .advance-notice {
+      background: #fffbeb;
+      border: 1px solid #f3d58d;
+      color: #78350f;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .bag-list {
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .bag-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .bag-item:last-child { border-bottom: 0; }
+    .bag-thumb {
+      width: 44px;
+      height: 54px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .bag-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .qty-box button {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .totals {
+      background: var(--gold-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+    }
+    .tot-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+    }
+    .tot-final {
+      border-top: 1px solid #dccbb3;
+      margin-top: 6px;
+      padding-top: 8px;
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--maroon);
+    }
+    .btn-wa-big {
+      width: 100%;
+      border: 0;
+      background: var(--wa);
+      color: #fff;
+      padding: 14px;
+      border-radius: 13px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-wa-big:hover { background: var(--wa-dark); }
+    .shop-footer {
+      text-align: center;
+      margin-top: 24px;
+      padding: 18px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--ink);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 50;
+    }
+    .sticky-bar button {
+      background: var(--wa);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 10, 10, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+    }
+    .lightbox img {
+      max-height: 75vh;
+      max-width: 100%;
+      border-radius: 14px;
+      object-fit: contain;
+    }
+    .lightbox-cap {
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .lightbox-close {
+      margin-top: 12px;
+      background: #fff;
+      color: var(--ink);
+      border: 0;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    /* Admin Panel Drawer / View */
+    .hidden { display: none !important; }
+    .admin-panel {
+      background: var(--surface);
+      border: 2px solid var(--maroon);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(110, 20, 29, 0.12);
+    }
+    .admin-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .admin-header h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      color: var(--maroon);
+    }
+    .status-chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--maroon);
+    }
+    .admin-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 18px;
+    }
+    .admin-box h3 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--maroon);
+    }
+    .color-row-editor {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .color-row-fields {
+      display: grid;
+      grid-template-columns: 1fr 48px;
+      gap: 8px;
+      align-items: center;
+    }
+    .color-preview-mini {
+      width: 56px;
+      height: 68px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #efe7dc;
+    }
+    .btn-sm {
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .btn-sm-primary {
+      background: var(--maroon);
+      color: #fff;
+      border-color: var(--maroon);
+    }
+    .btn-sm-danger {
+      background: #fee2e2;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+    .admin-article-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 9px;
+    }
+    .admin-article-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="promo-bar">
+    FREE Delivery All Over Pakistan · Advance Payment Orders Only · Maria Shawl Quetta
+  </div>
+
+  <header>
+    <div class="nav">
+      <a href="#top" class="brand" onclick="closeAdmin()">
+        <img src="images/logo.svg" alt="Maria Shawl Quetta Logo" class="brand-logo" />
+        <div>
+          <div class="brand-name">Maria Shawl Quetta</div>
+          <div class="brand-sub">Liaqat Bazar, Quetta · Authentic Pashmina</div>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <button type="button" class="admin-pill" onclick="toggleAdmin()">Owner Admin</button>
+        <button type="button" class="bag-btn" onclick="document.getElementById('checkoutBox').scrollIntoView({behavior:'smooth'})">
+          Bag (<span id="navCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+
+    <!-- OWNER MOBILE ADMIN PANEL (ADD MULTI-COLOR ARTICLES / EDIT / DELETE) -->
+    <section id="adminPanel" class="admin-panel hidden">
+      <div class="admin-header">
+        <div>
+          <h2>Maria Shawl Owner Admin Panel</h2>
+          <div id="adminSyncNote" class="brand-sub">Add new articles with multiple colors, edit prices, mark sold out, or delete anytime.</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span id="adminUserChip" class="status-chip">Owner Mode</span>
+          <button id="adminSignOutBtn" type="button" class="btn-sm hidden">Sign Out</button>
+          <button type="button" class="btn-sm" onclick="closeAdmin()">Back to Store</button>
+        </div>
+      </div>
+
+      <!-- Google Sign-In Gate (shown automatically when Cloud Sync is active) -->
+      <div id="adminAuthGate" class="admin-box hidden" style="text-align:center;padding:24px;">
+        <h3 style="margin-bottom:8px;">Owner Sign-In Required</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">
+          Only <strong>mariashawlqta@gmail.com</strong> is authorized to add, edit, or delete Maria Shawl articles.
+        </p>
+        <button id="googleSignInBtn" type="button" class="btn-sm btn-sm-primary" style="padding:11px 20px;font-size:14px;">
+          Sign in with Google (mariashawlqta@gmail.com)
+        </button>
+        <div id="authErrorMsg" style="margin-top:10px;font-size:12.5px;color:var(--danger);font-weight:600;"></div>
+      </div>
+
+      <!-- Admin Editor Content -->
+      <div id="adminWorkspace">
+        <div class="admin-box">
+          <h3 id="editorHeading">+ Add New Article (With Multiple Colors &amp; Photos)</h3>
+          <input type="hidden" id="editArticleId" value="" />
+          <div class="form-grid">
+            <div class="field">
+              <label>Article Name *</label>
+              <input id="aName" type="text" placeholder="e.g., Kashmiri Pech Shawl (Full Jaal)" />
+            </div>
+            <div class="field">
+              <label>Category *</label>
+              <input id="aCat" type="text" value="Full-Jaal Edition" placeholder="e.g., Full-Jaal Edition / Pallo Border" />
+            </div>
+            <div class="field">
+              <label>Price (PKR) *</label>
+              <input id="aPrice" type="number" placeholder="e.g., 5300" />
+            </div>
+            <div class="field">
+              <label>Article Code (SKU)</label>
+              <input id="aSku" type="text" placeholder="e.g., MS-5300" />
+            </div>
+            <div class="field">
+              <label>Stuff / Fabric</label>
+              <input id="aStuff" type="text" value="Lightweight Premium Pashmina" />
+            </div>
+            <div class="field">
+              <label>Size</label>
+              <input id="aSize" type="text" value="90 x 45 inch" />
+            </div>
+          </div>
+
+          <div style="margin:12px 0 8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong style="font-size:13px;color:var(--maroon);">Article Colors &amp; Photos (Add 2, 3, or more colors)</strong>
+            <button type="button" class="btn-sm btn-sm-primary" onclick="addColorRow()">+ Add Another Color</button>
+          </div>
+          <div id="colorRowsContainer"></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+            <button id="saveArticleBtn" type="button" class="btn-sm btn-sm-primary" style="padding:11px 20px;font-size:13.5px;" onclick="saveArticle()">
+              Publish Article Live
+            </button>
+            <button type="button" class="btn-sm" onclick="resetEditor()">Clear Form</button>
+          </div>
+        </div>
+
+        <div class="admin-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+            <h3 style="margin:0;">Manage Live Articles (<span id="adminArticleCount">0</span>)</h3>
+            <button type="button" class="btn-sm" onclick="restoreDefaultCatalog()">Restore Original 2 Articles</button>
+          </div>
+          <div id="adminArticlesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STOREFRONT HERO -->
+    <section class="hero">
+      <div>
+        <span class="hero-tag">Authentic Quetta Winter Collection</span>
+        <h1>Kashmiri Pech Pashmina Shawls</h1>
+        <p>Lightweight premium Pashmina shawls in generous 90 &times; 45 inch full size. Tap any color swatch below to preview every shade, and confirm your order directly on WhatsApp.</p>
+        <div class="hero-pills">
+          <span class="hero-pill">FREE Delivery All Over Pakistan</span>
+          <span class="hero-pill">Advance Payment (Bank / EasyPaisa / JazzCash)</span>
+          <span class="hero-pill">90 &times; 45 Inch Full Size</span>
+        </div>
+      </div>
+      <div class="hero-gallery">
+        <img src="images/jaal-camel.jpg" alt="Camel Beige Kashmiri Pech Shawl" onclick="openLightbox('images/jaal-camel.jpg', 'Kashmiri Pech Shawl Full-Jaal (Camel Beige) - Rs. 5,300')" />
+        <img src="images/pallo-teal.jpg" alt="Peacock Teal Pashmina Shawl" onclick="openLightbox('images/pallo-teal.jpg', 'Kashmiri Pech Shawl Pallo Border (Peacock Teal) - Rs. 4,300')" />
+      </div>
+    </section>
+
+    <div id="filterRow" class="filter-row"></div>
+    <div id="productGrid" class="grid"></div>
+
+    <!-- DIRECT WHATSAPP ADVANCE-PAYMENT CHECKOUT -->
+    <section id="checkoutBox" class="checkout">
+      <h2>Direct WhatsApp Order Checkout</h2>
+      <p class="checkout-sub">Select your shawl and color above, enter your city &amp; address, and tap the green button to send your complete order to Maria Shawl Quetta (+92 315 7867635).</p>
+
+      <div class="advance-notice">
+        FREE Delivery All Over Pakistan · Orders are confirmed &amp; dispatched on Advance Payment (Bank Transfer, EasyPaisa, or JazzCash). Account details will be shared immediately on WhatsApp.
+      </div>
+
+      <div id="bagList" class="bag-list">No shawl selected yet. Choose a color and tap "+ Add to Bag" or "Order Now" above.</div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label>Customer Name *</label>
+          <input id="cName" type="text" placeholder="e.g., Ayesha / Bilal" />
+        </div>
+        <div class="field">
+          <label>City *</label>
+          <select id="cCity">
+            <option value="Quetta">Quetta (FREE Delivery)</option>
+            <option value="Karachi">Karachi (FREE Delivery)</option>
+            <option value="Lahore">Lahore (FREE Delivery)</option>
+            <option value="Islamabad / Rawalpindi">Islamabad / Rawalpindi (FREE Delivery)</option>
+            <option value="Peshawar / Multan / Faisalabad">Peshawar / Multan / Faisalabad (FREE Delivery)</option>
+            <option value="Other Pakistan City">Other City in Pakistan (FREE Delivery)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Advance Payment Method *</label>
+          <select id="cPay">
+            <option value="Bank Transfer (Advance Payment)">Bank Transfer (Advance Payment)</option>
+            <option value="EasyPaisa (Advance Payment)">EasyPaisa (Advance Payment)</option>
+            <option value="JazzCash (Advance Payment)">JazzCash (Advance Payment)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Complete Delivery Address *</label>
+          <input id="cAddr" type="text" placeholder="House, Street, Area" />
+        </div>
+      </div>
+
+      <div class="totals">
+        <div class="tot-row"><span>Shawls Subtotal</span><strong id="tSub">Rs. 0</strong></div>
+        <div class="tot-row"><span>Delivery Charges (All Pakistan)</span><strong style="color:#15803d;">FREE (Rs. 0)</strong></div>
+        <div class="tot-row tot-final"><span>Total Advance Payable</span><span id="tTotal">Rs. 0</span></div>
+      </div>
+
+      <button id="sendWaBtn" type="button" class="btn-wa-big">Confirm Order on Maria Shawl WhatsApp &rarr;</button>
+    </section>
+
+    <footer class="shop-footer">
+      <img src="images/logo.svg" alt="Maria Shawl Quetta" style="width:44px;height:44px;border-radius:50%;margin-bottom:8px;" /><br />
+      <strong>Maria Shawl Quetta</strong><br />
+      Liaqat Bazar, Opposite China Market, Near Hashmi Market, Quetta, Pakistan<br />
+      WhatsApp: +92 315 7867635 · Open Daily: 12:00 PM to 10:00 PM · Free Delivery Nationwide<br />
+      <button type="button" onclick="openAdmin()" style="margin-top:10px;background:none;border:0;color:var(--maroon);font-weight:700;text-decoration:underline;cursor:pointer;font-size:12px;">
+        Owner Admin Login (mariashawlqta@gmail.com)
+      </button>
+    </footer>
+  </main>
+
+  <div class="sticky-bar">
+    <div>
+      <div style="font-size:11px;color:#d6d3d1;">Total (Free Delivery)</div>
+      <div id="barSummary" style="font-size:15px;font-weight:800;">Rs. 0 (0 shawls)</div>
+    </div>
+    <button type="button" onclick="document.getElementById('checkoutBox').scrollIntoView({behavior:'smooth'})">
+      Order on WhatsApp &rarr;
+    </button>
+  </div>
+
+  <div id="lightbox" class="lightbox" onclick="if(event.target===this) closeLightbox()">
+    <div class="lightbox-inner">
+      <img id="lbImg" src="" alt="Shawl Preview" />
+      <div id="lbCap" class="lightbox-cap"></div>
+      <button type="button" class="lightbox-close" onclick="closeLightbox()">Close Preview</button>
+    </div>
+  </div>
+
+  <script>
+    const WA_NUMBER = "923157867635";
+    const LOCAL_STORAGE_KEY = "maria_shawl_catalog_v2";
+    const FB_CFG = window.MARIA_SHAWL_FIREBASE || {};
+    const HAS_CLOUD_SYNC = Boolean(FB_CFG.apiKey && FB_CFG.projectId && FB_CFG.appId);
+
+    const DEFAULT_ARTICLES = [
+      {
+        id: "kashmiri-pech-jaal",
+        sku: "MS-5300",
+        category: "Full-Jaal Edition",
+        badge: "3 Colors Available",
+        name: "Kashmiri Pech Shawl (Full-Jaal Paisley Edition)",
+        stuff: "Lightweight Premium Pashmina",
+        size: "90 x 45 inch",
+        price: 5300,
+        inStock: true,
+        orderIndex: 1,
+        colors: [
+          { name: "Camel Beige", hex: "#c8ad85", image: "images/jaal-camel.jpg" },
+          { name: "Royal Navy", hex: "#1f3050", image: "images/jaal-navy.jpg" },
+          { name: "Ivory Cream", hex: "#e5dec9", image: "images/jaal-ivory.jpg" }
+        ]
+      },
+      {
+        id: "kashmiri-pech-pallo",
+        sku: "MS-4300",
+        category: "Pallo Border Edition",
+        badge: "3 Colors Available",
+        name: "Kashmiri Pech Shawl (Pallo Border & Booti Edition)",
+        stuff: "Lightweight Premium Pashmina",
+        size: "90 x 45 inch",
+        price: 4300,
+        inStock: true,
+        orderIndex: 2,
+        colors: [
+          { name: "Peacock Teal", hex: "#0b5d73", image: "images/pallo-teal.jpg" },
+          { name: "Warm Beige", hex: "#d6bfa4", image: "images/pallo-beige.jpg" },
+          { name: "Pistachio Olive", hex: "#9c9a68", image: "images/pallo-olive-1.jpg" },
+          { name: "Olive (Full Drape)", hex: "#828252", image: "images/pallo-olive-2.jpg" }
+        ]
+      }
+    ];
+
+    let articles = [];
+    let activeCat = "All";
+    const selectedColorIdx = {};
+    const bag = {};
+    let editorColors = [];
+    let cloudApi = null;
+    let currentOwnerUser = null;
+
+    function loadLocalArticles() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
+    }
+
+    function saveLocalArticles() {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(articles));
+      } catch (e) {
+        alert("Storage limit reached on this browser. Please remove an unused article or connect live cloud sync.");
+      }
+    }
+
+    function openLightbox(src, cap) {
+      document.getElementById("lbImg").src = src;
+      document.getElementById("lbCap").textContent = cap;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    function renderFilters() {
+      const uniqueCats = ["All", ...new Set(articles.map(a => a.category).filter(Boolean))];
+      if (!uniqueCats.includes(activeCat)) activeCat = "All";
+      const row = document.getElementById("filterRow");
+      row.innerHTML = uniqueCats.map(c => {
+        const label = c === "All" ? `All Articles (${articles.length})` : c;
+        return `<button type="button" class="filter-btn ${c === activeCat ? "active" : ""}" data-cat="${c}">${label}</button>`;
+      }).join("");
+      row.querySelectorAll(".filter-btn").forEach(b => b.addEventListener("click", () => {
+        activeCat = b.getAttribute("data-cat");
+        renderFilters();
+        renderGrid();
+      }));
+    }
+
+    function addToBag(articleId, jump) {
+      const art = articles.find(a => a.id === articleId);
+      if (!art || art.inStock === false) return;
+      const cIdx = selectedColorIdx[articleId] || 0;
+      const color = (art.colors && art.colors[cIdx]) || { name: "Standard", image: "images/jaal-camel.jpg" };
+      const key = articleId + "__" + color.name;
+      if (!bag[key]) bag[key] = { article: art, color, qty: 0 };
+      bag[key].qty += 1;
+      renderBag();
+      renderGrid();
+      if (jump) {
+        document.getElementById("checkoutBox").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function changeQty(key, delta) {
+      if (!bag[key]) return;
+      bag[key].qty += delta;
+      if (bag[key].qty <= 0) delete bag[key];
+      renderBag();
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const list = activeCat === "All" ? articles : articles.filter(a => a.category === activeCat);
+      const grid = document.getElementById("productGrid");
+      if (list.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--muted);">No articles available in this category yet.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(a => {
+        const colors = Array.isArray(a.colors) && a.colors.length ? a.colors : [{ name: "Default", hex: "#6e141d", image: "images/jaal-camel.jpg" }];
+        const cIdx = Math.min(selectedColorIdx[a.id] || 0, colors.length - 1);
+        selectedColorIdx[a.id] = cIdx;
+        const activeColor = colors[cIdx];
+        const bagKey = a.id + "__" + activeColor.name;
+        const inBag = bag[bagKey];
+        const isSoldOut = a.inStock === false;
+        return `
+          <article class="card ${isSoldOut ? "sold-out" : ""}">
+            <div class="photo-box" data-zoom-src="${activeColor.image}" data-zoom-cap="${a.name} · Color: ${activeColor.name} · Rs. ${Number(a.price).toLocaleString()}">
+              <img src="${activeColor.image}" alt="${a.name} - ${activeColor.name}" loading="lazy" />
+              <span class="photo-badge">${a.category}</span>
+              ${isSoldOut ? `<span class="sold-badge">Sold Out</span>` : ""}
+              <span class="color-count-chip">${colors.length} ${colors.length === 1 ? "Color" : "Colors"}</span>
+              <span class="zoom-chip">Tap to Zoom</span>
+            </div>
+            <div class="card-body">
+              <div class="meta-line">
+                <span>Code: ${a.sku || "MS"}</span>
+                <span>Size: ${a.size || "90 x 45 inch"}</span>
+              </div>
+              <h3 class="card-title">${a.name}</h3>
+              <div class="specs-box">
+                <strong>Stuff:</strong> ${a.stuff || "Lightweight Premium Pashmina"}<br />
+                <strong>Size:</strong> ${a.size || "90 x 45 inch"} · Full Winter Wrap
+              </div>
+              <div class="color-section-label">Selected Color: <span style="color:var(--maroon);">${activeColor.name}</span></div>
+              <div class="color-swatches">
+                ${colors.map((c, idx) => `
+                  <button type="button" class="swatch-btn ${idx === cIdx ? "active" : ""}" data-aid="${a.id}" data-cidx="${idx}">
+                    <span class="swatch-dot" style="background:${c.hex || "#8b5a2b"}"></span>
+                    <span>${c.name}</span>
+                  </button>
+                `).join("")}
+              </div>
+              <div class="price-row">
+                <span class="price">Rs. ${Number(a.price).toLocaleString()}</span>
+                <span class="free-del-pill">FREE Delivery</span>
+              </div>
+              <div class="actions">
+                <button type="button" class="btn-bag ${inBag ? "added" : ""}" data-add="${a.id}" ${isSoldOut ? "disabled" : ""}>
+                  ${isSoldOut ? "Out of Stock" : (inBag ? "In Bag (" + inBag.qty + ")" : "+ Add to Bag")}
+                </button>
+                <button type="button" class="btn-order" data-buy="${a.id}" ${isSoldOut ? "disabled" : ""}>
+                  Order Now
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".photo-box").forEach(el => {
+        el.addEventListener("click", () => {
+          openLightbox(el.getAttribute("data-zoom-src"), el.getAttribute("data-zoom-cap"));
+        });
+      });
+      grid.querySelectorAll(".swatch-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedColorIdx[btn.getAttribute("data-aid")] = parseInt(btn.getAttribute("data-cidx"), 10);
+          renderGrid();
+        });
+      });
+      grid.querySelectorAll(".btn-bag").forEach(b => b.addEventListener("click", () => addToBag(b.getAttribute("data-add"), false)));
+      grid.querySelectorAll(".btn-order").forEach(b => b.addEventListener("click", () => addToBag(b.getAttribute("data-buy"), true)));
+    }
+
+    function renderBag() {
+      const keys = Object.keys(bag);
+      let count = 0;
+      let sub = 0;
+      keys.forEach(k => {
+        count += bag[k].qty;
+        sub += bag[k].qty * Number(bag[k].article.price);
+      });
+
+      document.getElementById("navCount").textContent = count;
+      document.getElementById("tSub").textContent = "Rs. " + sub.toLocaleString();
+      document.getElementById("tTotal").textContent = "Rs. " + sub.toLocaleString();
+      document.getElementById("barSummary").textContent = `Rs. ${sub.toLocaleString()} (${count} ${count === 1 ? "shawl" : "shawls"})`;
+
+      const box = document.getElementById("bagList");
+      if (keys.length === 0) {
+        box.innerHTML = "No shawl selected yet. Choose a color and tap '+ Add to Bag' or 'Order Now' above.";
+        return;
+      }
+      box.innerHTML = keys.map(k => {
+        const it = bag[k];
+        return `
+          <div class="bag-item">
+            <div class="bag-left">
+              <img src="${it.color.image}" alt="${it.color.name}" class="bag-thumb" />
+              <div>
+                <strong>${it.article.name}</strong><br />
+                <span style="font-size:12px;color:#6c5d57;">Color: <strong>${it.color.name}</strong> · ${it.article.sku || "MS"} · Rs. ${(Number(it.article.price) * it.qty).toLocaleString()}</span>
+              </div>
+            </div>
+            <div class="qty-box">
+              <button type="button" data-k="${k}" data-d="-1">-</button>
+              <strong>${it.qty}</strong>
+              <button type="button" data-k="${k}" data-d="1">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      box.querySelectorAll(".qty-box button").forEach(b => b.addEventListener("click", () => {
+        changeQty(b.getAttribute("data-k"), parseInt(b.getAttribute("data-d"), 10));
+      }));
+    }
+
+    document.getElementById("sendWaBtn").addEventListener("click", () => {
+      const keys = Object.keys(bag);
+      if (keys.length === 0) {
+        alert("Please select at least 1 shawl and color first!");
+        return;
+      }
+      const name = (document.getElementById("cName").value || "Customer").trim();
+      const city = document.getElementById("cCity").value;
+      const pay = document.getElementById("cPay").value;
+      const addr = (document.getElementById("cAddr").value || "Will share on WhatsApp").trim();
+
+      let sub = 0;
+      const lines = keys.map((k, i) => {
+        const it = bag[k];
+        const lt = Number(it.article.price) * it.qty;
+        sub += lt;
+        return `${i + 1}. ${it.article.name} (${it.article.sku || "MS"}) | Color: ${it.color.name} | Qty: ${it.qty} = Rs. ${lt.toLocaleString()}`;
+      });
+
+      const msg = [
+        "Assalam o Alaikum Maria Shawl Quetta! New Advance Payment Order:",
+        "",
+        ...lines,
+        "",
+        `Subtotal: Rs. ${sub.toLocaleString()}`,
+        "Delivery Charges: FREE (All Pakistan)",
+        `Total Advance Payable: Rs. ${sub.toLocaleString()}`,
+        "",
+        `Payment Method: ${pay}`,
+        `Name: ${name}`,
+        `City: ${city}`,
+        `Address: ${addr}`,
+        "",
+        "Please share your Bank / EasyPaisa / JazzCash details so I can send the advance payment screenshot."
+      ].join("\n");
+
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    });
+
+    // === MOBILE OWNER ADMIN PANEL ===
+    function openAdmin() {
+      document.getElementById("adminPanel").classList.remove("hidden");
+      window.location.hash = "admin";
+      document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+      renderAdminList();
+    }
+    function closeAdmin() {
+      document.getElementById("adminPanel").classList.add("hidden");
+      if (window.location.hash === "#admin") {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    }
+    function toggleAdmin() {
+      const panel = document.getElementById("adminPanel");
+      if (panel.classList.contains("hidden")) openAdmin();
+      else closeAdmin();
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 760;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", 0.78));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderColorRows() {
+      const box = document.getElementById("colorRowsContainer");
+      if (editorColors.length === 0) {
+        editorColors.push({ name: "", hex: "#6e141d", image: "" });
+      }
+      box.innerHTML = editorColors.map((c, idx) => `
+        <div class="color-row-editor">
+          <div style="display:flex;flex-direction:column;gap:8px;min-width:0;">
+            <div class="color-row-fields">
+              <input type="text" placeholder="Color Name (e.g. Maroon, Black, Navy)" value="${(c.name || "").replace(/"/g, "&quot;")}" onchange="editorColors[${idx}].name=this.value" style="padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px;" />
+              <input type="color" value="${c.hex || "#6e141d"}" onchange="editorColors[${idx}].hex=this.value" style="width:44px;height:36px;border:1px solid var(--border);border-radius:8px;cursor:pointer;" />
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <input type="file" accept="image/*" data-cidx="${idx}" class="color-file-input" style="font-size:12px;max-width:210px;" />
+              ${editorColors.length > 1 ? `<button type="button" class="btn-sm btn-sm-danger" onclick="removeColorRow(${idx})">Remove</button>` : ""}
+            </div>
+          </div>
+          <img src="${c.image || "images/logo.svg"}" alt="Color preview" class="color-preview-mini" />
+        </div>
+      `).join("");
+
+      box.querySelectorAll(".color-file-input").forEach(inp => {
+        inp.addEventListener("change", async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const idx = parseInt(inp.getAttribute("data-cidx"), 10);
+          try {
+            editorColors[idx].image = await compressImageFile(file);
+            renderColorRows();
+          } catch (err) {
+            alert("Could not load photo. Please choose a JPG or PNG photo from gallery.");
+          }
+        });
+      });
+    }
+
+    function addColorRow() {
+      if (editorColors.length >= 6) {
+        alert("Maximum 6 colors per article supported.");
+        return;
+      }
+      editorColors.push({ name: "", hex: "#1f3050", image: "" });
+      renderColorRows();
+    }
+
+    function removeColorRow(idx) {
+      editorColors.splice(idx, 1);
+      renderColorRows();
+    }
+
+    function resetEditor() {
+      document.getElementById("editArticleId").value = "";
+      document.getElementById("editorHeading").textContent = "+ Add New Article (With Multiple Colors & Photos)";
+      document.getElementById("saveArticleBtn").textContent = "Publish Article Live";
+      document.getElementById("aName").value = "";
+      document.getElementById("aCat").value = "Full-Jaal Edition";
+      document.getElementById("aPrice").value = "";
+      document.getElementById("aSku").value = "";
+      document.getElementById("aStuff").value = "Lightweight Premium Pashmina";
+      document.getElementById("aSize").value = "90 x 45 inch";
+      editorColors = [
+        { name: "", hex: "#6e141d", image: "" },
+        { name: "", hex: "#1f3050", image: "" }
+      ];
+      renderColorRows();
+    }
+
+    function editArticle(id) {
+      const a = articles.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById("editArticleId").value = a.id;
+      document.getElementById("editorHeading").textContent = "Edit Article: " + a.name;
+      document.getElementById("saveArticleBtn").textContent = "Update Article";
+      document.getElementById("aName").value = a.name || "";
+      document.getElementById("aCat").value = a.category || "Full-Jaal Edition";
+      document.getElementById("aPrice").value = a.price || "";
+      document.getElementById("aSku").value = a.sku || "";
+      document.getElementById("aStuff").value = a.stuff || "Lightweight Premium Pashmina";
+      document.getElementById("aSize").value = a.size || "90 x 45 inch";
+      editorColors = JSON.parse(JSON.stringify(a.colors || []));
+      renderColorRows();
+      document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+    }
+
+    async function saveArticle() {
+      const name = document.getElementById("aName").value.trim();
+      const category = (document.getElementById("aCat").value || "Winter Collection").trim();
+      const price = parseInt(document.getElementById("aPrice").value, 10);
+      const sku = (document.getElementById("aSku").value || ("MS-" + Math.floor(1000 + Math.random() * 9000))).trim();
+      const stuff = (document.getElementById("aStuff").value || "Lightweight Premium Pashmina").trim();
+      const size = (document.getElementById("aSize").value || "90 x 45 inch").trim();
+      const editId = document.getElementById("editArticleId").value;
+
+      if (!name || !price || price <= 0) {
+        alert("Please enter Article Name and valid Price (PKR).");
+        return;
+      }
+      const validColors = editorColors.filter(c => c.name.trim() && c.image);
+      if (validColors.length === 0) {
+        alert("Please add at least 1 Color Name and pick its photo from your phone gallery.");
+        return;
+      }
+
+      const id = editId || ("art-" + Date.now());
+      const existing = articles.find(a => a.id === id);
+      const payload = {
+        id,
+        sku,
+        category,
+        badge: `${validColors.length} ${validColors.length === 1 ? "Color" : "Colors"} Available`,
+        name,
+        stuff,
+        size,
+        price,
+        inStock: existing ? existing.inStock !== false : true,
+        orderIndex: existing ? (existing.orderIndex || 99) : (articles.length + 1),
+        colors: validColors.map(c => ({ name: c.name.trim(), hex: c.hex || "#6e141d", image: c.image })),
+        updatedAt: new Date().toISOString()
+      };
+
+      if (cloudApi && currentOwnerUser) {
+        await cloudApi.saveArticle(payload);
+      } else {
+        const idx = articles.findIndex(a => a.id === id);
+        if (idx >= 0) articles[idx] = payload;
+        else articles.unshift(payload);
+        saveLocalArticles();
+        renderAll();
+      }
+      resetEditor();
+      alert(editId ? "Article updated!" : "New article published!");
+    }
+
+    async function toggleStock(id) {
+      const a = articles.find(x => x.id === id);
+      if (!a) return;
+      a.inStock = a.inStock === false;
+      if (cloudApi && currentOwnerUser) {
+        await cloudApi.saveArticle(a);
+      } else {
+        saveLocalArticles();
+        renderAll();
+      }
+    }
+
+    async function deleteArticle(id) {
+      const a = articles.find(x => x.id === id);
+      if (!a) return;
+      if (!confirm(`Delete "${a.name}" permanently from Maria Shawl store?`)) return;
+      if (cloudApi && currentOwnerUser) {
+        await cloudApi.deleteArticle(id);
+      } else {
+        articles = articles.filter(x => x.id !== id);
+        saveLocalArticles();
+        renderAll();
+      }
+    }
+
+    async function restoreDefaultCatalog() {
+      if (!confirm("Restore Maria Shawl's original 2 multi-color Pashmina articles?")) return;
+      if (cloudApi && currentOwnerUser) {
+        for (const item of DEFAULT_ARTICLES) {
+          await cloudApi.saveArticle(item);
+        }
+      } else {
+        articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
+        saveLocalArticles();
+        renderAll();
+      }
+    }
+
+    function renderAdminList() {
+      document.getElementById("adminArticleCount").textContent = articles.length;
+      const el = document.getElementById("adminArticlesList");
+      if (articles.length === 0) {
+        el.innerHTML = `<p style="font-size:13px;color:var(--muted);">No articles yet. Add your first shawl above!</p>`;
+        return;
+      }
+      el.innerHTML = articles.map(a => {
+        const thumb = (a.colors && a.colors[0] && a.colors[0].image) || "images/logo.svg";
+        const isSold = a.inStock === false;
+        return `
+          <div class="admin-article-row">
+            <div class="admin-article-left">
+              <img src="${thumb}" alt="${a.name}" class="bag-thumb" />
+              <div>
+                <strong style="font-size:13.5px;">${a.name}</strong><br />
+                <span style="font-size:12px;color:var(--muted);">Rs. ${Number(a.price).toLocaleString()} · ${(a.colors || []).length} Colors · ${isSold ? "Sold Out" : "In Stock"}</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn-sm" onclick="editArticle('${a.id}')">Edit</button>
+              <button type="button" class="btn-sm" onclick="toggleStock('${a.id}')">${isSold ? "Mark In Stock" : "Mark Sold Out"}</button>
+              <button type="button" class="btn-sm btn-sm-danger" onclick="deleteArticle('${a.id}')">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      renderFilters();
+      renderGrid();
+      renderBag();
+      renderAdminList();
+    }
+
+    // Boot store (Local Preview Mode by default, auto-upgrades to live Firestore when firebase-config.js is filled)
+    async function initStore() {
+      articles = loadLocalArticles();
+      resetEditor();
+      renderAll();
+
+      if (window.location.hash === "#admin") {
+        openAdmin();
+      }
+
+      if (!HAS_CLOUD_SYNC) {
+        document.getElementById("adminUserChip").textContent = "Preview Mode (mariashawlqta@gmail.com)";
+        return;
+      }
+
+      try {
+        const [{ initializeApp }, { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }, { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot }] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js"),
+          import("https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js")
+        ]);
+
+        const app = initializeApp(FB_CFG);
+        const auth = getAuth(app);
+        const db = getFirestore(app, FB_CFG.firestoreDatabaseId || "(default)");
+        const colRef = collection(db, "articles");
+
+        cloudApi = {
+          async saveArticle(item) {
+            await setDoc(doc(db, "articles", item.id), item);
+          },
+          async deleteArticle(id) {
+            await deleteDoc(doc(db, "articles", id));
+          }
+        };
+
+        onSnapshot(colRef, (snap) => {
+          if (!snap.empty) {
+            const loaded = [];
+            snap.forEach(d => loaded.push({ id: d.id, ...d.data() }));
+            loaded.sort((a, b) => (a.orderIndex || 999) - (b.orderIndex || 999));
+            articles = loaded;
+            renderAll();
+          }
+        });
+
+        const ownerEmail = (FB_CFG.ownerEmail || "mariashawlqta@gmail.com").toLowerCase();
+        const gate = document.getElementById("adminAuthGate");
+        const ws = document.getElementById("adminWorkspace");
+        const signOutBtn = document.getElementById("adminSignOutBtn");
+
+        onAuthStateChanged(auth, async (user) => {
+          if (user && user.email && user.email.toLowerCase() === ownerEmail && user.emailVerified) {
+            currentOwnerUser = user;
+            gate.classList.add("hidden");
+            ws.classList.remove("hidden");
+            signOutBtn.classList.remove("hidden");
+            document.getElementById("adminUserChip").textContent = "Live Cloud Sync: " + user.email;
+            document.getElementById("authErrorMsg").textContent = "";
+          } else {
+            currentOwnerUser = null;
+            gate.classList.remove("hidden");
+            ws.classList.add("hidden");
+            signOutBtn.classList.add("hidden");
+            document.getElementById("adminUserChip").textContent = "Sign-In Required";
+            if (user) {
+              document.getElementById("authErrorMsg").textContent = `Signed in as ${user.email}. Only ${ownerEmail} can manage this store.`;
+              await signOut(auth);
+            }
+          }
+        });
+
+        document.getElementById("googleSignInBtn").addEventListener("click", async () => {
+          try {
+            await signInWithPopup(auth, new GoogleAuthProvider());
+          } catch (err) {
+            document.getElementById("authErrorMsg").textContent = err.message || "Google Sign-In failed. Please try again.";
+          }
+        });
+
+        signOutBtn.addEventListener("click", () => signOut(auth));
+      } catch (err) {
+        console.error("Cloud sync initialization error:", err);
+      }
+    }
+
+    initStore();
+  </script>
+</body>
+</html>

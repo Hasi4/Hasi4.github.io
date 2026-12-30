@@ -1,0 +1,52 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// Collection /articles/{articleId} ->
+//   id: string (1..80), sku: string (1..40), category: string (1..60), badge: string (0..60),
+//   name: string (1..140), stuff: string (1..120), size: string (1..60),
+//   price: number (> 0, <= 500000), inStock: bool, orderIndex: number (0..10000),
+//   colors: list (1..6 maps of {name, hex, image}), updatedAt: string (optional, <= 40)
+//
+// Access Matrix:
+// Collection /articles/{articleId} ->
+//   get, list: public (storefront catalog)
+//   create, update, delete: verified Maria Shawl store owner (mariashawlqta@gmail.com) only
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isStoreOwner() {
+      return request.auth != null
+        && request.auth.token.email == 'mariashawlqta@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isValidArticle(data) {
+      return data.keys().hasAll(['id', 'sku', 'category', 'name', 'stuff', 'size', 'price', 'inStock', 'colors'])
+        && data.keys().hasOnly(['id', 'sku', 'category', 'badge', 'name', 'stuff', 'size', 'price', 'inStock', 'orderIndex', 'colors', 'updatedAt'])
+        && data.id is string && data.id.size() >= 1 && data.id.size() <= 80
+        && data.sku is string && data.sku.size() >= 1 && data.sku.size() <= 40
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 60
+        && (!('badge' in data) || (data.badge is string && data.badge.size() <= 60))
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 140
+        && data.stuff is string && data.stuff.size() >= 1 && data.stuff.size() <= 120
+        && data.size is string && data.size.size() >= 1 && data.size.size() <= 60
+        && data.price is number && data.price > 0 && data.price <= 500000
+        && data.inStock is bool
+        && (!('orderIndex' in data) || (data.orderIndex is number && data.orderIndex >= 0 && data.orderIndex <= 10000))
+        && (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 40))
+        && data.colors is list && data.colors.size() >= 1 && data.colors.size() <= 6;
+    }
+
+    match /articles/{articleId} {
+      allow get, list: if true;
+      allow create, update: if isStoreOwner()
+        && request.resource.data.id == articleId
+        && isValidArticle(request.resource.data);
+      allow delete: if isStoreOwner();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

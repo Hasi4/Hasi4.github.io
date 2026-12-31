@@ -3,109 +3,115 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maria Shawl Quetta | Authentic Kashmiri Pashmina Pech Shawls</title>
-  <meta name="description" content="Maria Shawl Quetta - Authentic Lightweight Premium Pashmina Kashmiri Pech Shawls (90x45 inch). Free Delivery all over Pakistan. Advance Payment orders directly on WhatsApp." />
-  <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
+  <title>Maria Shawl | House of the Handcraft · Quetta</title>
+  <meta name="description" content="Maria Shawl Quetta - House of the handcraft. Authentic Kashmiri Pashmina Pech Shawls (90x45 inch). FREE Delivery All Over Pakistan & Worldwide Orders via WhatsApp (0315-7867635)." />
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg?v=bag1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Lora:ital,wght@0,600;0,700;1,600;1,700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script src="firebase-config.js?v=live1"></script>
   <style>
     :root {
-      --bg: #faf6f0;
+      --bg: #fffdf4;
       --surface: #ffffff;
-      --ink: #1e1513;
-      --muted: #6c5d57;
-      --maroon: #6e141d;
-      --maroon-dark: #4e0c13;
-      --gold: #c6973f;
-      --gold-soft: #f6eedf;
+      --ink: #1a1a1a;
+      --ink-soft: #33302b;
+      --muted: #5c564c;
+      --yellow: #f4df1e;
+      --yellow-deep: #e1ca08;
+      --yellow-soft: #fef9c3;
+      --accent: #1a1a1a;
       --wa: #16a34a;
       --wa-dark: #15803d;
       --danger: #dc2626;
-      --border: #e8ded1;
+      --border: #e5dcad;
       --radius: 18px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.5;
       padding-bottom: 94px;
     }
     .promo-bar {
-      background: var(--maroon);
-      color: #fff;
+      background: var(--ink);
+      color: var(--yellow);
       text-align: center;
       font-size: 12px;
       font-weight: 700;
       padding: 8px 12px;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.4px;
     }
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: var(--yellow);
+      border-bottom: 2px solid var(--ink);
+      box-shadow: 0 3px 14px rgba(26, 26, 26, 0.08);
     }
     .nav {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 10px 16px;
+      padding: 9px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       text-decoration: none;
-      color: inherit;
+      color: var(--ink);
     }
     .brand-logo {
       width: 48px;
       height: 48px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--gold);
-      box-shadow: 0 3px 10px rgba(110, 20, 29, 0.18);
       flex-shrink: 0;
     }
     .brand-name {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--maroon);
-      line-height: 1.15;
+      font-family: "Lobster", Georgia, cursive;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.05;
+      letter-spacing: 0.3px;
     }
     .brand-sub {
-      font-size: 11px;
-      color: var(--muted);
+      font-family: "Lora", Georgia, serif;
+      font-style: italic;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
     }
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
     .bag-btn {
-      background: var(--maroon);
-      color: #fff;
-      border: 0;
+      background: var(--ink);
+      color: var(--yellow);
+      border: 1.5px solid var(--ink);
       border-radius: 999px;
-      padding: 9px 15px;
-      font-size: 13px;
-      font-weight: 700;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
       cursor: pointer;
     }
     .admin-pill {
-      background: var(--gold-soft);
-      color: var(--maroon);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
       border-radius: 999px;
-      padding: 8px 12px;
-      font-size: 12px;
+      padding: 7px 11px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -114,68 +120,147 @@
       margin: 0 auto;
       padding: 18px 14px;
     }
+    /* Signature Handbag-Inspired Hero */
     .hero {
-      background: linear-gradient(135deg, #3b090f 0%, #6e141d 60%, #8b242f 100%);
-      color: #fff;
-      border-radius: 22px;
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 24px;
       padding: 24px 20px;
       margin-bottom: 18px;
       display: grid;
       grid-template-columns: 1fr;
       gap: 18px;
       align-items: center;
+      position: relative;
+      box-shadow: 0 10px 26px rgba(26, 26, 26, 0.1);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px dashed rgba(26, 26, 26, 0.35);
+      border-radius: 18px;
+      pointer-events: none;
     }
     @media (min-width: 740px) {
-      .hero { grid-template-columns: 1.3fr 0.7fr; padding: 28px 30px; }
+      .hero { grid-template-columns: 1.28fr 0.72fr; padding: 30px 32px; }
     }
-    .hero-tag {
-      display: inline-block;
-      font-size: 11px;
+    .hero-copy { position: relative; z-index: 1; }
+    .hero-top-ornament {
+      font-family: "Lora", Georgia, serif;
+      font-size: 12px;
       font-weight: 700;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
-      background: rgba(198, 151, 63, 0.28);
-      border: 1px solid rgba(255, 226, 168, 0.45);
-      color: #fde8be;
-      padding: 4px 11px;
-      border-radius: 999px;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 4px;
       margin-bottom: 10px;
     }
-    .hero h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 25px;
-      line-height: 1.25;
-      margin-bottom: 8px;
+    .hero-script-title {
+      font-family: "Lobster", Georgia, cursive;
+      font-size: 40px;
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .hero-swash {
+      width: 195px;
+      max-width: 75%;
+      height: 12px;
+      display: block;
+      margin: 0 0 8px 2px;
+    }
+    .hero-tagline {
+      font-family: "Lora", Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--ink);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .hero p {
       font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.9);
+      font-weight: 600;
+      color: var(--ink-soft);
       margin-bottom: 14px;
+      max-width: 540px;
     }
     .hero-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-bottom: 14px;
     }
     .hero-pill {
       font-size: 11.5px;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 5px 11px;
+      font-weight: 800;
+      background: var(--ink);
+      color: var(--yellow);
+      padding: 6px 12px;
       border-radius: 999px;
     }
+    .hero-pill-outline {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+    }
+    .hero-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .social-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .social-chip:hover {
+      background: var(--ink);
+      color: var(--yellow);
+      transform: translateY(-1px);
+    }
+    .social-chip svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
     .hero-gallery {
+      position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 9px;
+      gap: 10px;
     }
     .hero-gallery img {
       width: 100%;
-      height: 155px;
+      height: 175px;
       object-fit: cover;
       border-radius: 14px;
-      border: 2px solid rgba(255, 226, 168, 0.35);
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 6px 16px rgba(26, 26, 26, 0.16);
       cursor: zoom-in;
+      background: #fff;
     }
     .filter-row {
       display: flex;
@@ -185,20 +270,20 @@
       margin-bottom: 16px;
     }
     .filter-btn {
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--ink);
       background: var(--surface);
       color: var(--ink);
-      padding: 8px 15px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
     }
     .filter-btn.active {
-      background: var(--maroon);
-      color: #fff;
-      border-color: var(--maroon);
+      background: var(--ink);
+      color: var(--yellow);
+      border-color: var(--ink);
     }
     .grid {
       display: grid;
@@ -208,17 +293,17 @@
     }
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--ink);
       border-radius: var(--radius);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 3px 14px rgba(30, 21, 19, 0.05);
+      box-shadow: 0 5px 16px rgba(26, 26, 26, 0.07);
     }
     .card.sold-out { opacity: 0.78; }
     .photo-box {
       position: relative;
-      background: #efe7dc;
+      background: #f5f0d8;
       aspect-ratio: 4 / 5;
       overflow: hidden;
       cursor: zoom-in;
@@ -235,10 +320,10 @@
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(110, 20, 29, 0.92);
-      color: #fff;
+      background: var(--ink);
+      color: var(--yellow);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
     }
@@ -257,7 +342,7 @@
       position: absolute;
       bottom: 10px;
       right: 10px;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(26, 26, 26, 0.76);
       color: #fff;
       font-size: 11px;
       font-weight: 600;
@@ -268,10 +353,11 @@
       position: absolute;
       bottom: 10px;
       left: 10px;
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--maroon);
+      background: var(--yellow);
+      color: var(--ink);
+      border: 1px solid var(--ink);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
     }
@@ -288,18 +374,20 @@
       align-items: center;
       font-size: 11.5px;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
     }
     .card-title {
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "Lora", Georgia, serif;
       font-size: 18px;
       font-weight: 700;
       line-height: 1.3;
+      color: var(--ink);
     }
     .specs-box {
       font-size: 12.5px;
-      color: var(--muted);
+      color: var(--ink-soft);
       background: var(--bg);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 10px;
     }
@@ -327,16 +415,16 @@
       cursor: pointer;
     }
     .swatch-btn.active {
-      border-color: var(--maroon);
-      background: var(--gold-soft);
-      color: var(--maroon);
-      font-weight: 700;
+      border-color: var(--ink);
+      background: var(--yellow);
+      color: var(--ink);
+      font-weight: 800;
     }
     .swatch-dot {
       width: 13px;
       height: 13px;
       border-radius: 50%;
-      border: 1px solid rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(0, 0, 0, 0.35);
       flex-shrink: 0;
     }
     .price-row {
@@ -347,16 +435,17 @@
       margin-top: 2px;
     }
     .price {
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 900;
-      color: var(--maroon);
+      color: var(--ink);
     }
     .free-del-pill {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       color: #15803d;
       background: #dcfce7;
-      padding: 3px 9px;
+      border: 1px solid #86efac;
+      padding: 4px 10px;
       border-radius: 999px;
     }
     .actions {
@@ -367,16 +456,16 @@
     }
     .btn-bag {
       flex: 1;
-      border: 1.5px solid var(--maroon);
-      background: #fff;
-      color: var(--maroon);
+      border: 1.5px solid var(--ink);
+      background: var(--yellow-soft);
+      color: var(--ink);
       padding: 10px;
       border-radius: 11px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
-    .btn-bag.added { background: var(--maroon); color: #fff; }
+    .btn-bag.added { background: var(--ink); color: var(--yellow); }
     .btn-order {
       flex: 1;
       border: 0;
@@ -385,7 +474,7 @@
       padding: 10px;
       border-radius: 11px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
     .btn-order:disabled, .btn-bag:disabled {
@@ -394,15 +483,16 @@
     }
     .checkout {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2px solid var(--ink);
       border-radius: 22px;
       padding: 20px;
-      box-shadow: 0 6px 20px rgba(30, 21, 19, 0.06);
+      box-shadow: 0 8px 22px rgba(26, 26, 26, 0.08);
     }
     .checkout h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 20px;
-      color: var(--maroon);
+      font-family: "Lora", Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink);
       margin-bottom: 4px;
     }
     .checkout-sub {
@@ -410,19 +500,19 @@
       color: var(--muted);
       margin-bottom: 14px;
     }
-    .advance-notice {
-      background: #fffbeb;
-      border: 1px solid #f3d58d;
-      color: #78350f;
+    .delivery-banner {
+      background: var(--yellow-soft);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 10px 13px;
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 14px;
     }
     .bag-list {
       background: var(--bg);
-      border: 1px dashed var(--border);
+      border: 1.5px dashed var(--border);
       border-radius: 12px;
       padding: 12px;
       margin-bottom: 14px;
@@ -443,6 +533,7 @@
       border-radius: 8px;
       object-fit: cover;
       flex-shrink: 0;
+      border: 1px solid var(--border);
     }
     .bag-left {
       display: flex;
@@ -460,8 +551,9 @@
       width: 26px;
       height: 26px;
       border-radius: 7px;
-      border: 1px solid var(--border);
-      background: #fff;
+      border: 1.5px solid var(--ink);
+      background: var(--yellow);
+      color: var(--ink);
       font-weight: 800;
       cursor: pointer;
     }
@@ -475,20 +567,26 @@
       display: block;
       font-size: 12px;
       font-weight: 700;
-      color: var(--muted);
+      color: var(--ink-soft);
       margin-bottom: 4px;
     }
     .field input, .field select {
       width: 100%;
       padding: 10px 12px;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 10px;
-      font-size: 14px;
+      font-family: inherit;
+      font-size: 13.5px;
       background: #fff;
       color: var(--ink);
     }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--ink);
+    }
     .totals {
-      background: var(--gold-soft);
+      background: var(--yellow-soft);
+      border: 1.5px solid var(--ink);
       border-radius: 12px;
       padding: 12px 14px;
       margin-bottom: 14px;
@@ -500,12 +598,12 @@
       padding: 3px 0;
     }
     .tot-final {
-      border-top: 1px solid #dccbb3;
+      border-top: 1.5px solid var(--ink);
       margin-top: 6px;
       padding-top: 8px;
       font-size: 17px;
       font-weight: 900;
-      color: var(--maroon);
+      color: var(--ink);
     }
     .btn-wa-big {
       width: 100%;
@@ -514,18 +612,63 @@
       color: #fff;
       padding: 14px;
       border-radius: 13px;
+      font-family: inherit;
       font-size: 15px;
       font-weight: 800;
       cursor: pointer;
     }
     .btn-wa-big:hover { background: var(--wa-dark); }
+    /* Signature Shopping-Bag Styled Footer */
     .shop-footer {
       text-align: center;
-      margin-top: 24px;
-      padding: 18px 12px;
+      margin-top: 26px;
+      padding: 26px 16px 22px;
+      background: var(--yellow);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
       font-size: 12.5px;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
+      position: relative;
+    }
+    .footer-thanks {
+      font-family: "Lora", Georgia, serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .footer-script {
+      font-family: "Lobster", Georgia, cursive;
+      font-size: 32px;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .footer-tagline {
+      font-family: "Lora", Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+    }
+    .footer-socials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .footer-addr {
+      font-weight: 700;
+      color: var(--ink);
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+      padding: 10px 8px;
+      max-width: 560px;
+      margin: 0 auto 12px;
+      font-size: 12.5px;
     }
     .sticky-bar {
       position: fixed;
@@ -534,7 +677,8 @@
       bottom: 0;
       background: var(--ink);
       color: #fff;
-      padding: 12px 16px;
+      border-top: 2px solid var(--yellow);
+      padding: 11px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -542,11 +686,12 @@
       z-index: 50;
     }
     .sticky-bar button {
-      background: var(--wa);
-      color: #fff;
+      background: var(--yellow);
+      color: var(--ink);
       border: 0;
       border-radius: 10px;
       padding: 10px 16px;
+      font-family: inherit;
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
@@ -555,7 +700,7 @@
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(15, 10, 10, 0.92);
+      background: rgba(15, 15, 15, 0.93);
       display: none;
       align-items: center;
       justify-content: center;
@@ -572,33 +717,34 @@
       max-height: 75vh;
       max-width: 100%;
       border-radius: 14px;
+      border: 2px solid var(--yellow);
       object-fit: contain;
     }
     .lightbox-cap {
-      color: #fff;
+      color: var(--yellow);
       font-size: 14px;
       font-weight: 700;
       margin-top: 10px;
     }
     .lightbox-close {
       margin-top: 12px;
-      background: #fff;
+      background: var(--yellow);
       color: var(--ink);
       border: 0;
-      padding: 8px 20px;
+      padding: 8px 22px;
       border-radius: 999px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
     /* Admin Panel Drawer / View */
     .hidden { display: none !important; }
     .admin-panel {
       background: var(--surface);
-      border: 2px solid var(--maroon);
+      border: 2.5px solid var(--ink);
       border-radius: 22px;
       padding: 20px;
       margin-bottom: 24px;
-      box-shadow: 0 10px 30px rgba(110, 20, 29, 0.12);
+      box-shadow: 0 10px 30px rgba(26, 26, 26, 0.14);
     }
     .admin-header {
       display: flex;
@@ -608,20 +754,22 @@
       gap: 10px;
       padding-bottom: 12px;
       margin-bottom: 16px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1.5px solid var(--border);
     }
     .admin-header h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 20px;
-      color: var(--maroon);
+      font-family: "Lobster", Georgia, cursive;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--ink);
     }
     .status-chip {
       font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
+      font-weight: 800;
+      padding: 4px 11px;
       border-radius: 999px;
-      background: var(--gold-soft);
-      color: var(--maroon);
+      background: var(--yellow);
+      color: var(--ink);
+      border: 1px solid var(--ink);
     }
     .admin-box {
       background: var(--bg);
@@ -634,7 +782,7 @@
       font-size: 15px;
       font-weight: 800;
       margin-bottom: 10px;
-      color: var(--maroon);
+      color: var(--ink);
     }
     .color-row-editor {
       display: grid;
@@ -659,22 +807,23 @@
       border-radius: 8px;
       object-fit: cover;
       border: 1px solid var(--border);
-      background: #efe7dc;
+      background: #f5f0d8;
     }
     .btn-sm {
       padding: 7px 12px;
       border-radius: 9px;
+      font-family: inherit;
       font-size: 12px;
       font-weight: 700;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--ink);
       background: #fff;
       color: var(--ink);
       cursor: pointer;
     }
     .btn-sm-primary {
-      background: var(--maroon);
-      color: #fff;
-      border-color: var(--maroon);
+      background: var(--ink);
+      color: var(--yellow);
+      border-color: var(--ink);
     }
     .btn-sm-danger {
       background: #fee2e2;
@@ -703,16 +852,16 @@
 </head>
 <body>
   <div class="promo-bar">
-    FREE Delivery All Over Pakistan · Advance Payment Orders Only · Maria Shawl Quetta
+    FREE Delivery All Over Pakistan · Worldwide Orders Welcome · WhatsApp: 0315-7867635
   </div>
 
   <header>
     <div class="nav">
       <a href="#top" class="brand" onclick="closeAdmin()">
-        <img src="images/logo.svg" alt="Maria Shawl Quetta Logo" class="brand-logo" />
+        <img src="images/logo.svg?v=bag1" alt="Maria Shawl Logo" class="brand-logo" />
         <div>
-          <div class="brand-name">Maria Shawl Quetta</div>
-          <div class="brand-sub">Liaqat Bazar, Quetta · Authentic Pashmina</div>
+          <div class="brand-name">Maria Shawl</div>
+          <div class="brand-sub">House of the handcraft</div>
         </div>
       </a>
       <div class="nav-actions">
@@ -730,7 +879,7 @@
     <section id="adminPanel" class="admin-panel hidden">
       <div class="admin-header">
         <div>
-          <h2>Maria Shawl Owner Admin Panel</h2>
+          <h2>Maria Shawl Owner Admin</h2>
           <div id="adminSyncNote" class="brand-sub">Add new articles with multiple colors, edit prices, mark sold out, or delete anytime.</div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -785,7 +934,7 @@
           </div>
 
           <div style="margin:12px 0 8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-            <strong style="font-size:13px;color:var(--maroon);">Article Colors &amp; Photos (Add 2, 3, or more colors)</strong>
+            <strong style="font-size:13px;color:var(--ink);">Article Colors &amp; Photos (Add 2, 3, or more colors)</strong>
             <button type="button" class="btn-sm btn-sm-primary" onclick="addColorRow()">+ Add Another Color</button>
           </div>
           <div id="colorRowsContainer"></div>
@@ -808,16 +957,38 @@
       </div>
     </section>
 
-    <!-- STOREFRONT HERO -->
+    <!-- STOREFRONT HERO (MATCHING MARIA SHAWL HANDBAG THEME) -->
     <section class="hero">
-      <div>
-        <span class="hero-tag">Authentic Quetta Winter Collection</span>
-        <h1>Kashmiri Pech Pashmina Shawls</h1>
-        <p>Lightweight premium Pashmina shawls in generous 90 &times; 45 inch full size. Tap any color swatch below to preview every shade, and confirm your order directly on WhatsApp.</p>
+      <div class="hero-copy">
+        <span class="hero-top-ornament">&#10087; Authentic Quetta Craftsmanship &#10087;</span>
+        <h1 class="hero-script-title">Maria Shawl</h1>
+        <svg class="hero-swash" viewBox="0 0 220 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M4 9 C65 2, 145 12, 214 5" stroke="#1a1a1a" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>
+        <div class="hero-tagline">&rarr; House of the handcraft &larr;</div>
+        <p>Authentic Kashmiri Pech Pashmina Shawls in generous 90 &times; 45 inch full size. Tap any color swatch below to preview every shade, and place your order directly on WhatsApp from anywhere in Pakistan or Worldwide.</p>
         <div class="hero-pills">
           <span class="hero-pill">FREE Delivery All Over Pakistan</span>
-          <span class="hero-pill">Advance Payment (Bank / EasyPaisa / JazzCash)</span>
-          <span class="hero-pill">90 &times; 45 Inch Full Size</span>
+          <span class="hero-pill hero-pill-outline">Worldwide Orders Welcome</span>
+          <span class="hero-pill hero-pill-outline">90 &times; 45 Inch Full Size</span>
+        </div>
+        <div class="hero-socials">
+          <a class="social-chip" href="https://www.facebook.com/Mariashawl" target="_blank" rel="noopener noreferrer" aria-label="Facebook @Mariashawl">
+            <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>
+            @Mariashawl
+          </a>
+          <a class="social-chip" href="https://www.instagram.com/mariashawl_2024" target="_blank" rel="noopener noreferrer" aria-label="Instagram @mariashawl_2024">
+            <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+            @mariashawl_2024
+          </a>
+          <a class="social-chip" href="https://www.tiktok.com/@mariashawl" target="_blank" rel="noopener noreferrer" aria-label="TikTok @mariashawl">
+            <svg viewBox="0 0 24 24"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg>
+            @mariashawl
+          </a>
+          <a class="social-chip" href="https://wa.me/923157867635" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 0315-7867635">
+            <svg viewBox="0 0 24 24"><path d="M12.04 2a9.94 9.94 0 0 0-8.57 14.95L2 22l5.21-1.37A9.94 9.94 0 1 0 12.04 2Zm5.78 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.01-2.41c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2.01.9 2.15.07.15.12.32.02.51-.1.2-.14.32-.29.49-.14.17-.3.38-.43.51-.14.14-.3.3-.13.59.17.29.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.37 1.46.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.38Z"/></svg>
+            0315-7867635
+          </a>
         </div>
       </div>
       <div class="hero-gallery">
@@ -829,13 +1000,13 @@
     <div id="filterRow" class="filter-row"></div>
     <div id="productGrid" class="grid"></div>
 
-    <!-- DIRECT WHATSAPP ADVANCE-PAYMENT CHECKOUT -->
+    <!-- DIRECT WHATSAPP ORDER CHECKOUT -->
     <section id="checkoutBox" class="checkout">
       <h2>Direct WhatsApp Order Checkout</h2>
-      <p class="checkout-sub">Select your shawl and color above, enter your city &amp; address, and tap the green button to send your complete order to Maria Shawl Quetta (+92 315 7867635).</p>
+      <p class="checkout-sub">Select your shawl and color above, enter your city or country &amp; address, and tap the green button to send your order directly to Maria Shawl (0315-7867635).</p>
 
-      <div class="advance-notice">
-        FREE Delivery All Over Pakistan · Orders are confirmed &amp; dispatched on Advance Payment (Bank Transfer, EasyPaisa, or JazzCash). Account details will be shared immediately on WhatsApp.
+      <div class="delivery-banner">
+        FREE Delivery All Over Pakistan &middot; You can also order from outside Pakistan (Worldwide Delivery Available).
       </div>
 
       <div id="bagList" class="bag-list">No shawl selected yet. Choose a color and tap "+ Add to Bag" or "Order Now" above.</div>
@@ -846,45 +1017,67 @@
           <input id="cName" type="text" placeholder="e.g., Ayesha / Bilal" />
         </div>
         <div class="field">
-          <label>City *</label>
-          <select id="cCity">
+          <label>Delivery Location (Pakistan or Worldwide) *</label>
+          <select id="cCity" onchange="toggleIntlField()">
             <option value="Quetta">Quetta (FREE Delivery)</option>
             <option value="Karachi">Karachi (FREE Delivery)</option>
             <option value="Lahore">Lahore (FREE Delivery)</option>
             <option value="Islamabad / Rawalpindi">Islamabad / Rawalpindi (FREE Delivery)</option>
             <option value="Peshawar / Multan / Faisalabad">Peshawar / Multan / Faisalabad (FREE Delivery)</option>
-            <option value="Other Pakistan City">Other City in Pakistan (FREE Delivery)</option>
+            <option value="Other City in Pakistan">Other City in Pakistan (FREE Delivery)</option>
+            <option value="Outside Pakistan (Worldwide)">Outside Pakistan / International Order (Worldwide)</option>
           </select>
         </div>
-        <div class="field">
-          <label>Advance Payment Method *</label>
-          <select id="cPay">
-            <option value="Bank Transfer (Advance Payment)">Bank Transfer (Advance Payment)</option>
-            <option value="EasyPaisa (Advance Payment)">EasyPaisa (Advance Payment)</option>
-            <option value="JazzCash (Advance Payment)">JazzCash (Advance Payment)</option>
-          </select>
+        <div id="intlCountryWrap" class="field hidden">
+          <label>Country &amp; City (Outside Pakistan) *</label>
+          <input id="cIntlCountry" type="text" placeholder="e.g., London UK / Dubai UAE / Riyadh / USA" />
         </div>
         <div class="field">
           <label>Complete Delivery Address *</label>
-          <input id="cAddr" type="text" placeholder="House, Street, Area" />
+          <input id="cAddr" type="text" placeholder="House, Street, Area, Postal Code" />
         </div>
       </div>
 
       <div class="totals">
-        <div class="tot-row"><span>Shawls Subtotal</span><strong id="tSub">Rs. 0</strong></div>
-        <div class="tot-row"><span>Delivery Charges (All Pakistan)</span><strong style="color:#15803d;">FREE (Rs. 0)</strong></div>
-        <div class="tot-row tot-final"><span>Total Advance Payable</span><span id="tTotal">Rs. 0</span></div>
+        <div class="tot-row"><span>Product Price</span><strong id="tSub">Rs. 0</strong></div>
+        <div class="tot-row"><span id="tDelLabel">Delivery (All Over Pakistan)</span><strong id="tDelVal" style="color:#15803d;">FREE</strong></div>
+        <div class="tot-row tot-final"><span>Total Price</span><span id="tTotal">Rs. 0</span></div>
       </div>
 
-      <button id="sendWaBtn" type="button" class="btn-wa-big">Confirm Order on Maria Shawl WhatsApp &rarr;</button>
+      <button id="sendWaBtn" type="button" class="btn-wa-big">Order Now on Maria Shawl WhatsApp (0315-7867635) &rarr;</button>
     </section>
 
     <footer class="shop-footer">
-      <img src="images/logo.svg" alt="Maria Shawl Quetta" style="width:44px;height:44px;border-radius:50%;margin-bottom:8px;" /><br />
-      <strong>Maria Shawl Quetta</strong><br />
-      Liaqat Bazar, Opposite China Market, Near Hashmi Market, Quetta, Pakistan<br />
-      WhatsApp: +92 315 7867635 · Open Daily: 12:00 PM to 10:00 PM · Free Delivery Nationwide<br />
-      <button type="button" onclick="openAdmin()" style="margin-top:10px;background:none;border:0;color:var(--maroon);font-weight:700;text-decoration:underline;cursor:pointer;font-size:12px;">
+      <div class="footer-thanks">&#10087; THANKS FOR SHOPPING &#10087;</div>
+      <img src="images/logo.svg?v=bag1" alt="Maria Shawl" style="width:62px;height:62px;border-radius:50%;margin-bottom:6px;" /><br />
+      <div class="footer-script">Maria Shawl</div>
+      <div class="footer-tagline">&rarr; House of the handcraft &larr;</div>
+
+      <div class="footer-socials">
+        <a class="social-chip" href="https://www.facebook.com/Mariashawl" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>
+          @Mariashawl
+        </a>
+        <a class="social-chip" href="https://www.instagram.com/mariashawl_2024" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+          @mariashawl_2024
+        </a>
+        <a class="social-chip" href="https://www.tiktok.com/@mariashawl" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg>
+          @mariashawl
+        </a>
+        <a class="social-chip" href="https://wa.me/923157867635" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M12.04 2a9.94 9.94 0 0 0-8.57 14.95L2 22l5.21-1.37A9.94 9.94 0 1 0 12.04 2Zm5.78 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.01-2.41c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2.01.9 2.15.07.15.12.32.02.51-.1.2-.14.32-.29.49-.14.17-.3.38-.43.51-.14.14-.3.3-.13.59.17.29.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.37 1.46.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.38Z"/></svg>
+          0315-7867635
+        </a>
+      </div>
+
+      <div class="footer-addr">
+        Liaquat Bazar, Opposite China Market, Near Hashmi Market, Quetta<br />
+        FREE Delivery All Over Pakistan &middot; Worldwide Orders Welcome
+      </div>
+
+      <button type="button" onclick="openAdmin()" style="background:none;border:0;color:var(--ink);font-weight:800;text-decoration:underline;cursor:pointer;font-size:12px;">
         Owner Admin Login (mariashawlqta@gmail.com)
       </button>
     </footer>
@@ -892,7 +1085,7 @@
 
   <div class="sticky-bar">
     <div>
-      <div style="font-size:11px;color:#d6d3d1;">Total (Free Delivery)</div>
+      <div style="font-size:11px;color:var(--yellow);font-weight:700;">FREE Delivery All Over Pakistan</div>
       <div id="barSummary" style="font-size:15px;font-weight:800;">Rs. 0 (0 shawls)</div>
     </div>
     <button type="button" onclick="document.getElementById('checkoutBox').scrollIntoView({behavior:'smooth'})">
@@ -979,6 +1172,14 @@
       }
     }
 
+    function toggleIntlField() {
+      const citySel = document.getElementById("cCity").value;
+      const isIntl = citySel.indexOf("Outside Pakistan") !== -1;
+      document.getElementById("intlCountryWrap").classList.toggle("hidden", !isIntl);
+      document.getElementById("tDelLabel").textContent = isIntl ? "Delivery (Worldwide)" : "Delivery (All Over Pakistan)";
+      document.getElementById("tDelVal").textContent = isIntl ? "Worldwide Shipping" : "FREE";
+    }
+
     function openLightbox(src, cap) {
       document.getElementById("lbImg").src = src;
       document.getElementById("lbCap").textContent = cap;
@@ -1034,7 +1235,7 @@
         return;
       }
       grid.innerHTML = list.map(a => {
-        const colors = Array.isArray(a.colors) && a.colors.length ? a.colors : [{ name: "Default", hex: "#6e141d", image: "images/jaal-camel.jpg" }];
+        const colors = Array.isArray(a.colors) && a.colors.length ? a.colors : [{ name: "Default", hex: "#1a1a1a", image: "images/jaal-camel.jpg" }];
         const cIdx = Math.min(selectedColorIdx[a.id] || 0, colors.length - 1);
         selectedColorIdx[a.id] = cIdx;
         const activeColor = colors[cIdx];
@@ -1058,9 +1259,9 @@
               <h3 class="card-title">${a.name}</h3>
               <div class="specs-box">
                 <strong>Stuff:</strong> ${a.stuff || "Lightweight Premium Pashmina"}<br />
-                <strong>Size:</strong> ${a.size || "90 x 45 inch"} · Full Winter Wrap
+                <strong>Size:</strong> ${a.size || "90 x 45 inch"} &middot; Full Winter Wrap
               </div>
-              <div class="color-section-label">Selected Color: <span style="color:var(--maroon);">${activeColor.name}</span></div>
+              <div class="color-section-label">Selected Color: <span style="text-decoration:underline;">${activeColor.name}</span></div>
               <div class="color-swatches">
                 ${colors.map((c, idx) => `
                   <button type="button" class="swatch-btn ${idx === cIdx ? "active" : ""}" data-aid="${a.id}" data-cidx="${idx}">
@@ -1071,7 +1272,7 @@
               </div>
               <div class="price-row">
                 <span class="price">Rs. ${Number(a.price).toLocaleString()}</span>
-                <span class="free-del-pill">FREE Delivery</span>
+                <span class="free-del-pill">FREE Delivery All Pakistan</span>
               </div>
               <div class="actions">
                 <button type="button" class="btn-bag ${inBag ? "added" : ""}" data-add="${a.id}" ${isSoldOut ? "disabled" : ""}>
@@ -1128,7 +1329,7 @@
               <img src="${it.color.image}" alt="${it.color.name}" class="bag-thumb" />
               <div>
                 <strong>${it.article.name}</strong><br />
-                <span style="font-size:12px;color:#6c5d57;">Color: <strong>${it.color.name}</strong> · ${it.article.sku || "MS"} · Rs. ${(Number(it.article.price) * it.qty).toLocaleString()}</span>
+                <span style="font-size:12px;color:#5c564c;">Color: <strong>${it.color.name}</strong> &middot; ${it.article.sku || "MS"} &middot; Rs. ${(Number(it.article.price) * it.qty).toLocaleString()}</span>
               </div>
             </div>
             <div class="qty-box">
@@ -1151,8 +1352,10 @@
         return;
       }
       const name = (document.getElementById("cName").value || "Customer").trim();
-      const city = document.getElementById("cCity").value;
-      const pay = document.getElementById("cPay").value;
+      const citySel = document.getElementById("cCity").value;
+      const isIntl = citySel.indexOf("Outside Pakistan") !== -1;
+      const intlLoc = (document.getElementById("cIntlCountry").value || "").trim();
+      const locationText = isIntl ? (intlLoc ? `Outside Pakistan (${intlLoc})` : "Outside Pakistan (Worldwide)") : citySel;
       const addr = (document.getElementById("cAddr").value || "Will share on WhatsApp").trim();
 
       let sub = 0;
@@ -1164,20 +1367,18 @@
       });
 
       const msg = [
-        "Assalam o Alaikum Maria Shawl Quetta! New Advance Payment Order:",
+        "Assalam o Alaikum Maria Shawl! New Order:",
         "",
         ...lines,
         "",
-        `Subtotal: Rs. ${sub.toLocaleString()}`,
-        "Delivery Charges: FREE (All Pakistan)",
-        `Total Advance Payable: Rs. ${sub.toLocaleString()}`,
+        `Product Price Total: Rs. ${sub.toLocaleString()}`,
+        isIntl ? "Delivery: Worldwide / International Order" : "Delivery: FREE All Over Pakistan",
         "",
-        `Payment Method: ${pay}`,
         `Name: ${name}`,
-        `City: ${city}`,
+        `Location: ${locationText}`,
         `Address: ${addr}`,
         "",
-        "Please share your Bank / EasyPaisa / JazzCash details so I can send the advance payment screenshot."
+        "Please confirm my order. Thank you!"
       ].join("\n");
 
       window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");

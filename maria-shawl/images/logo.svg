@@ -1,36 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
   <defs>
-    <radialGradient id="goldBg" cx="45%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#FFE429"/>
-      <stop offset="100%" stop-color="#F2C900"/>
-    </radialGradient>
+    <clipPath id="hoodClip">
+      <path d="M100 26 C64 26 42 58 42 94 C42 126 57 148 76 160 L72 170 C90 174 114 173 144 166 C134 159 127 152 124 146 C144 134 158 114 158 92 C158 56 136 26 100 26 Z"/>
+    </clipPath>
   </defs>
-  <!-- Outer Gold Circle -->
-  <circle cx="128" cy="128" r="124" fill="url(#goldBg)" stroke="#171310" stroke-width="5"/>
-  <!-- Inner Double Ring -->
-  <circle cx="128" cy="128" r="113" fill="none" stroke="#171310" stroke-width="3.5"/>
-  <!-- Stylized Hijab & Sunglasses Silhouette matching Maria Shawl brand mark -->
-  <g transform="translate(128, 80)">
-    <!-- Hijab Hood -->
-    <path d="M-34,10 C-36,-22 -20,-42 0,-42 C20,-42 36,-22 34,10 C32,28 18,38 0,44 C-18,38 -32,28 -34,10 Z" fill="#171310"/>
-    <!-- Decorative Polka Dots on Hijab -->
-    <g fill="#FFE429">
-      <circle cx="-23" cy="-16" r="2.2"/><circle cx="-13" cy="-29" r="2.2"/><circle cx="0" cy="-34" r="2.2"/>
-      <circle cx="13" cy="-29" r="2.2"/><circle cx="23" cy="-16" r="2.2"/><circle cx="-26" cy="0" r="2.2"/>
-      <circle cx="26" cy="0" r="2.2"/><circle cx="-22" cy="16" r="2.2"/><circle cx="22" cy="16" r="2.2"/>
-      <circle cx="-11" cy="28" r="2.2"/><circle cx="11" cy="28" r="2.2"/><circle cx="0" cy="34" r="2.2"/>
-    </g>
-    <!-- Face Oval -->
-    <ellipse cx="0" cy="0" rx="18" ry="22" fill="#FFE429"/>
-    <!-- Stylish Sunglasses -->
-    <path d="M-16,-5 C-16,-11 -3,-11 -2,-4 C-2,2 -5,6 -10,6 C-15,6 -16,1 -16,-5 Z" fill="#171310"/>
-    <path d="M16,-5 C16,-11 3,-11 2,-4 C2,2 5,6 10,6 C15,6 16,1 16,-5 Z" fill="#171310"/>
-    <rect x="-3" y="-6" width="6" height="3" fill="#171310"/>
-    <!-- Shawl Drape Tail -->
-    <path d="M-24,30 C-10,44 16,44 34,36 C24,49 -6,52 -24,38 Z" fill="#171310"/>
+  <!-- Signature Maria Shawl Vibrant Yellow Disc -->
+  <circle cx="100" cy="100" r="95" fill="#F4DF1E" stroke="#1A1A1A" stroke-width="6"/>
+  <circle cx="100" cy="100" r="86" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45"/>
+
+  <!-- Headscarf / Shawl Hood Silhouette matching Maria Shawl Handbag -->
+  <path d="M100 26 C64 26 42 58 42 94 C42 126 57 148 76 160 L72 170 C90 174 114 173 144 166 C134 159 127 152 124 146 C144 134 158 114 158 92 C158 56 136 26 100 26 Z" fill="#1A1A1A"/>
+
+  <!-- Signature Yellow Dotted Scarf Pattern -->
+  <g clip-path="url(#hoodClip)" fill="#F4DF1E">
+    <!-- Top crown dots -->
+    <circle cx="88" cy="36" r="2.2"/><circle cx="100" cy="34" r="2.2"/><circle cx="112" cy="36" r="2.2"/>
+    <circle cx="76" cy="44" r="2.2"/><circle cx="94" cy="44" r="2.0"/><circle cx="106" cy="44" r="2.0"/><circle cx="124" cy="44" r="2.2"/>
+    <!-- Left drape dots -->
+    <circle cx="64" cy="56" r="2.2"/><circle cx="56" cy="70" r="2.2"/><circle cx="52" cy="86" r="2.2"/>
+    <circle cx="52" cy="102" r="2.2"/><circle cx="56" cy="118" r="2.2"/><circle cx="64" cy="132" r="2.2"/>
+    <circle cx="74" cy="144" r="2.2"/><circle cx="64" cy="80" r="1.9"/><circle cx="64" cy="104" r="1.9"/>
+    <!-- Right drape dots -->
+    <circle cx="136" cy="56" r="2.2"/><circle cx="144" cy="70" r="2.2"/><circle cx="148" cy="86" r="2.2"/>
+    <circle cx="148" cy="102" r="2.2"/><circle cx="144" cy="118" r="2.2"/><circle cx="136" cy="132" r="2.2"/>
+    <circle cx="136" cy="80" r="1.9"/><circle cx="136" cy="104" r="1.9"/>
+    <!-- Chin & wrap fold dots -->
+    <circle cx="86" cy="154" r="2.2"/><circle cx="100" cy="156" r="2.2"/><circle cx="114" cy="154" r="2.2"/>
+    <circle cx="84" cy="165" r="2.0"/><circle cx="102" cy="166" r="2.0"/><circle cx="120" cy="164" r="2.0"/>
   </g>
-  <!-- Crisp Brand Typography -->
-  <text x="128" y="168" text-anchor="middle" font-family="Arial Black, Impact, -apple-system, sans-serif" font-weight="900" font-size="45" letter-spacing="1.5" fill="#171310">MARIA</text>
-  <text x="128" y="199" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, sans-serif" font-weight="800" font-size="25" letter-spacing="3" fill="#171310">SHAWL</text>
-  <text x="128" y="218" text-anchor="middle" font-family="Arial, Helvetica, -apple-system, sans-serif" font-weight="700" font-size="11" letter-spacing="2.5" fill="#3a2f00">QUETTA</text>
+
+  <!-- Inner Face Cutout -->
+  <path d="M100 54 C79 54 68 70 68 92 C68 118 82 138 100 142 C118 138 132 118 132 92 C132 70 121 54 100 54 Z" fill="#F4DF1E"/>
+
+  <!-- Signature Classic Dark Sunglasses -->
+  <path d="M70 84 C70 79 75 77 84 77 C93 77 97 80 98 84 L102 84 C103 80 107 77 116 77 C125 77 130 79 130 84 C130 96 123 105 114 105 C106 105 103 98 102 91 L98 91 C97 98 94 105 86 105 C77 105 70 96 70 84 Z" fill="#1A1A1A"/>
+  <!-- Subtle temple arms connecting to hood -->
+  <rect x="65" y="82" width="8" height="4" rx="2" fill="#1A1A1A"/>
+  <rect x="127" y="82" width="8" height="4" rx="2" fill="#1A1A1A"/>
 </svg>

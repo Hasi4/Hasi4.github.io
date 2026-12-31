@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "maria-shawl-quetta",
+    "production": "maria-shawl-quetta"
+  }
+}

@@ -6,7 +6,7 @@
   <title>Maria Shawl Quetta | Authentic Kashmiri Pashmina Pech Shawls</title>
   <meta name="description" content="Maria Shawl Quetta - Authentic Lightweight Premium Pashmina Kashmiri Pech Shawls (90x45 inch). Free Delivery all over Pakistan. Advance Payment orders directly on WhatsApp." />
   <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
-  <script src="firebase-config.js"></script>
+  <script src="firebase-config.js?v=live1"></script>
   <style>
     :root {
       --bg: #faf6f0;
@@ -1208,7 +1208,7 @@
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
-            const maxDim = 760;
+            const maxDim = 680;
             let w = img.width;
             let h = img.height;
             if (w > maxDim || h > maxDim) {
@@ -1219,7 +1219,7 @@
             canvas.width = w;
             canvas.height = h;
             canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL("image/jpeg", 0.78));
+            resolve(canvas.toDataURL("image/jpeg", 0.72));
           };
           img.onerror = reject;
           img.src = reader.result;
@@ -1322,7 +1322,7 @@
       const size = (document.getElementById("aSize").value || "90 x 45 inch").trim();
       const editId = document.getElementById("editArticleId").value;
 
-      if (!name || !price || price <= 0) {
+      if (!name || !price || price <= 0 || price > 500000) {
         alert("Please enter Article Name and valid Price (PKR).");
         return;
       }
@@ -1349,28 +1349,54 @@
         updatedAt: new Date().toISOString()
       };
 
-      if (cloudApi && currentOwnerUser) {
-        await cloudApi.saveArticle(payload);
-      } else {
-        const idx = articles.findIndex(a => a.id === id);
-        if (idx >= 0) articles[idx] = payload;
-        else articles.unshift(payload);
-        saveLocalArticles();
-        renderAll();
+      if (JSON.stringify(payload).length > 920000) {
+        alert("Total photo size for this article is too large. Please use 4 to 5 colors or smaller photos.");
+        return;
       }
-      resetEditor();
-      alert(editId ? "Article updated!" : "New article published!");
+
+      const saveBtn = document.getElementById("saveArticleBtn");
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Publishing...";
+
+      try {
+        if (cloudApi && currentOwnerUser) {
+          await cloudApi.saveArticle(payload);
+        } else if (HAS_CLOUD_SYNC) {
+          alert("Please sign in with mariashawlqta@gmail.com first.");
+          return;
+        } else {
+          const idx = articles.findIndex(a => a.id === id);
+          if (idx >= 0) articles[idx] = payload;
+          else articles.unshift(payload);
+          saveLocalArticles();
+          renderAll();
+        }
+        resetEditor();
+        alert(editId ? "Article updated live for all customers!" : "New article published live for all customers!");
+      } catch (err) {
+        alert("Could not save article: " + (err && err.message ? err.message : "Please check your internet and sign-in."));
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = document.getElementById("editArticleId").value ? "Update Article" : "Publish Article Live";
+      }
     }
 
     async function toggleStock(id) {
       const a = articles.find(x => x.id === id);
       if (!a) return;
-      a.inStock = a.inStock === false;
-      if (cloudApi && currentOwnerUser) {
-        await cloudApi.saveArticle(a);
-      } else {
-        saveLocalArticles();
-        renderAll();
+      const updated = { ...a, inStock: a.inStock === false, updatedAt: new Date().toISOString() };
+      try {
+        if (cloudApi && currentOwnerUser) {
+          await cloudApi.saveArticle(updated);
+        } else if (HAS_CLOUD_SYNC) {
+          alert("Please sign in with mariashawlqta@gmail.com first.");
+        } else {
+          a.inStock = updated.inStock;
+          saveLocalArticles();
+          renderAll();
+        }
+      } catch (err) {
+        alert("Could not update stock status: " + (err && err.message ? err.message : "Try again."));
       }
     }
 
@@ -1378,25 +1404,38 @@
       const a = articles.find(x => x.id === id);
       if (!a) return;
       if (!confirm(`Delete "${a.name}" permanently from Maria Shawl store?`)) return;
-      if (cloudApi && currentOwnerUser) {
-        await cloudApi.deleteArticle(id);
-      } else {
-        articles = articles.filter(x => x.id !== id);
-        saveLocalArticles();
-        renderAll();
+      try {
+        if (cloudApi && currentOwnerUser) {
+          await cloudApi.deleteArticle(id);
+        } else if (HAS_CLOUD_SYNC) {
+          alert("Please sign in with mariashawlqta@gmail.com first.");
+        } else {
+          articles = articles.filter(x => x.id !== id);
+          saveLocalArticles();
+          renderAll();
+        }
+      } catch (err) {
+        alert("Could not delete article: " + (err && err.message ? err.message : "Try again."));
       }
     }
 
     async function restoreDefaultCatalog() {
       if (!confirm("Restore Maria Shawl's original 2 multi-color Pashmina articles?")) return;
-      if (cloudApi && currentOwnerUser) {
-        for (const item of DEFAULT_ARTICLES) {
-          await cloudApi.saveArticle(item);
+      try {
+        if (cloudApi && currentOwnerUser) {
+          for (const item of DEFAULT_ARTICLES) {
+            await cloudApi.saveArticle({ ...item, updatedAt: new Date().toISOString() });
+          }
+          alert("Original 2 Kashmiri Pech Shawl articles restored live!");
+        } else if (HAS_CLOUD_SYNC) {
+          alert("Please sign in with mariashawlqta@gmail.com first.");
+        } else {
+          articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
+          saveLocalArticles();
+          renderAll();
         }
-      } else {
-        articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
-        saveLocalArticles();
-        renderAll();
+      } catch (err) {
+        alert("Could not restore articles: " + (err && err.message ? err.message : "Try again."));
       }
     }
 
@@ -1436,7 +1475,29 @@
       renderAdminList();
     }
 
-    // Boot store (Local Preview Mode by default, auto-upgrades to live Firestore when firebase-config.js is filled)
+    function handleFirestoreError(error, operationType, path, authInstance) {
+      const u = authInstance && authInstance.currentUser;
+      const errInfo = {
+        error: error instanceof Error ? error.message : String(error),
+        authInfo: {
+          userId: u ? u.uid : null,
+          email: u ? u.email : null,
+          emailVerified: u ? u.emailVerified : false,
+          isAnonymous: u ? u.isAnonymous : false,
+          providerInfo: u ? u.providerData.map(p => ({
+            providerId: p.providerId,
+            displayName: p.displayName,
+            email: p.email
+          })) : []
+        },
+        operationType,
+        path
+      };
+      console.error("Firestore Error:", JSON.stringify(errInfo));
+      throw new Error(errInfo.error);
+    }
+
+    // Boot store (auto-connects live Firestore + Google Sign-In locked to mariashawlqta@gmail.com)
     async function initStore() {
       articles = loadLocalArticles();
       resetEditor();
@@ -1451,8 +1512,19 @@
         return;
       }
 
+      const gate = document.getElementById("adminAuthGate");
+      const ws = document.getElementById("adminWorkspace");
+      const signOutBtn = document.getElementById("adminSignOutBtn");
+      gate.classList.remove("hidden");
+      ws.classList.add("hidden");
+      document.getElementById("adminUserChip").textContent = "Sign-In Required";
+
       try {
-        const [{ initializeApp }, { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }, { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot }] = await Promise.all([
+        const [
+          { initializeApp },
+          { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged },
+          { getFirestore, collection, doc, setDoc, deleteDoc, getDocs, onSnapshot }
+        ] = await Promise.all([
           import("https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js"),
           import("https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js"),
           import("https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js")
@@ -1462,30 +1534,51 @@
         const auth = getAuth(app);
         const db = getFirestore(app, FB_CFG.firestoreDatabaseId || "(default)");
         const colRef = collection(db, "articles");
+        const ownerEmail = (FB_CFG.ownerEmail || "mariashawlqta@gmail.com").toLowerCase();
+
+        // Handle redirect sign-in result on mobile browsers if redirect flow was used
+        getRedirectResult(auth).catch((err) => {
+          if (err && err.code) {
+            document.getElementById("authErrorMsg").textContent = err.message;
+          }
+        });
 
         cloudApi = {
           async saveArticle(item) {
-            await setDoc(doc(db, "articles", item.id), item);
+            const path = `articles/${item.id}`;
+            try {
+              await setDoc(doc(db, "articles", item.id), item);
+            } catch (err) {
+              handleFirestoreError(err, "write", path, auth);
+            }
           },
           async deleteArticle(id) {
-            await deleteDoc(doc(db, "articles", id));
+            const path = `articles/${id}`;
+            try {
+              await deleteDoc(doc(db, "articles", id));
+            } catch (err) {
+              handleFirestoreError(err, "delete", path, auth);
+            }
           }
         };
 
+        let hasLiveCloudDocs = false;
         onSnapshot(colRef, (snap) => {
           if (!snap.empty) {
+            hasLiveCloudDocs = true;
             const loaded = [];
             snap.forEach(d => loaded.push({ id: d.id, ...d.data() }));
             loaded.sort((a, b) => (a.orderIndex || 999) - (b.orderIndex || 999));
             articles = loaded;
+            saveLocalArticles();
+            renderAll();
+          } else if (hasLiveCloudDocs) {
+            articles = [];
             renderAll();
           }
+        }, (err) => {
+          console.error("Catalog live sync warning:", err);
         });
-
-        const ownerEmail = (FB_CFG.ownerEmail || "mariashawlqta@gmail.com").toLowerCase();
-        const gate = document.getElementById("adminAuthGate");
-        const ws = document.getElementById("adminWorkspace");
-        const signOutBtn = document.getElementById("adminSignOutBtn");
 
         onAuthStateChanged(auth, async (user) => {
           if (user && user.email && user.email.toLowerCase() === ownerEmail && user.emailVerified) {
@@ -1495,6 +1588,22 @@
             signOutBtn.classList.remove("hidden");
             document.getElementById("adminUserChip").textContent = "Live Cloud Sync: " + user.email;
             document.getElementById("authErrorMsg").textContent = "";
+
+            // First-ever owner login: auto-seed the 2 launch shawls into Firestore if collection is empty
+            try {
+              const seededKey = "maria_shawl_cloud_seeded_v1";
+              if (!localStorage.getItem(seededKey)) {
+                const snap = await getDocs(colRef);
+                if (snap.empty) {
+                  for (const item of DEFAULT_ARTICLES) {
+                    await cloudApi.saveArticle({ ...item, updatedAt: new Date().toISOString() });
+                  }
+                }
+                localStorage.setItem(seededKey, "1");
+              }
+            } catch (seedErr) {
+              console.warn("Initial cloud catalog seed skipped:", seedErr);
+            }
           } else {
             currentOwnerUser = null;
             gate.classList.remove("hidden");
@@ -1509,10 +1618,27 @@
         });
 
         document.getElementById("googleSignInBtn").addEventListener("click", async () => {
+          const errBox = document.getElementById("authErrorMsg");
+          errBox.textContent = "";
+          const provider = new GoogleAuthProvider();
+          provider.setCustomParameters({ prompt: "select_account", login_hint: ownerEmail });
           try {
-            await signInWithPopup(auth, new GoogleAuthProvider());
+            await signInWithPopup(auth, provider);
           } catch (err) {
-            document.getElementById("authErrorMsg").textContent = err.message || "Google Sign-In failed. Please try again.";
+            if (err && (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment")) {
+              try {
+                await signInWithRedirect(auth, provider);
+                return;
+              } catch (redirErr) {
+                errBox.textContent = "Please open this link in Chrome or Safari (tap 3 dots -> Open in Chrome) to Sign in with Google.";
+                return;
+              }
+            }
+            if (err && err.code === "auth/popup-closed-by-user") {
+              errBox.textContent = "Sign-in window was closed. Please tap the button again and choose mariashawlqta@gmail.com.";
+            } else {
+              errBox.textContent = (err && err.message ? err.message + " — " : "") + "Tip: If opened inside WhatsApp, tap 3 dots (⋮) -> Open in Chrome.";
+            }
           }
         });
 

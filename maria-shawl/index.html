@@ -865,7 +865,6 @@
         </div>
       </a>
       <div class="nav-actions">
-        <button type="button" class="admin-pill" onclick="toggleAdmin()">Owner Admin</button>
         <button type="button" class="bag-btn" onclick="document.getElementById('checkoutBox').scrollIntoView({behavior:'smooth'})">
           Bag (<span id="navCount">0</span>)
         </button>
@@ -960,17 +959,19 @@
     <!-- STOREFRONT HERO (MATCHING MARIA SHAWL HANDBAG THEME) -->
     <section class="hero">
       <div class="hero-copy">
-        <span class="hero-top-ornament">&#10087; Authentic Quetta Craftsmanship &#10087;</span>
+        <span class="hero-top-ornament">&#10087; Welcome to Maria Shawl &#10087;</span>
         <h1 class="hero-script-title">Maria Shawl</h1>
         <svg class="hero-swash" viewBox="0 0 220 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M4 9 C65 2, 145 12, 214 5" stroke="#1a1a1a" stroke-width="3.2" stroke-linecap="round"/>
         </svg>
         <div class="hero-tagline">&rarr; House of the handcraft &larr;</div>
-        <p>Authentic Kashmiri Pech Pashmina Shawls in generous 90 &times; 45 inch full size. Tap any color swatch below to preview every shade, and place your order directly on WhatsApp from anywhere in Pakistan or Worldwide.</p>
+        <p style="margin-bottom:8px;">We specialize in beautiful handmade work, including Balochi, Afghani, Uzbeki, Turkish, Turkmen, Hazaragi, and Sindhi designs.</p>
+        <p style="margin-bottom:8px;">Winter shawls are also available. We also offer Balochi handwork suits, kurtas, and Afghani suits.</p>
+        <p>Visit us for premium quality, traditional craftsmanship, and elegant designs for every occasion.</p>
         <div class="hero-pills">
           <span class="hero-pill">FREE Delivery All Over Pakistan</span>
           <span class="hero-pill hero-pill-outline">Worldwide Orders Welcome</span>
-          <span class="hero-pill hero-pill-outline">90 &times; 45 Inch Full Size</span>
+          <span class="hero-pill hero-pill-outline">Handmade Traditional Designs</span>
         </div>
         <div class="hero-socials">
           <a class="social-chip" href="https://www.facebook.com/share/1AtQRBmqMh/" target="_blank" rel="noopener noreferrer" aria-label="Facebook Maria Shawl">
@@ -1080,14 +1081,10 @@
         </a>
       </div>
 
-      <div class="footer-addr">
+      <div class="footer-addr" style="margin-bottom:0;">
         Liaquat Bazar, Opposite China Market, Near Hashmi Market, Quetta<br />
         FREE Delivery All Over Pakistan &middot; Worldwide Orders Welcome
       </div>
-
-      <button type="button" onclick="openAdmin()" style="background:none;border:0;color:var(--ink);font-weight:800;text-decoration:underline;cursor:pointer;font-size:12px;">
-        Owner Admin Login (mariashawlqta@gmail.com)
-      </button>
     </footer>
   </main>
 
@@ -1856,6 +1853,10 @@
         console.error("Cloud sync initialization error:", err);
       }
     }
+
+    window.addEventListener("hashchange", () => {
+      if (window.location.hash === "#admin") openAdmin();
+    });
 
     initStore();
   </script>

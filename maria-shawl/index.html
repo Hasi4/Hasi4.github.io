@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Maria Shawl | House of the Handcraft · Quetta</title>
-  <meta name="description" content="Maria Shawl Quetta - House of the handcraft. Authentic Kashmiri Pashmina Pech Shawls (90x45 inch). FREE Delivery All Over Pakistan & Worldwide Orders via WhatsApp (0315-7867635)." />
+  <meta name="description" content="Maria Shawl Quetta - House of the handcraft. Handmade Balochi, Afghani, Uzbeki, Turkish, Turkmen, Hazaragi, Sindhi designs, winter shawls, suits & kurtas. FREE Delivery All Over Pakistan & Worldwide Orders via WhatsApp (0315-7867635)." />
   <link rel="icon" type="image/svg+xml" href="images/logo.svg?v=bag1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -926,10 +926,6 @@
               <label>Stuff / Fabric</label>
               <input id="aStuff" type="text" value="Lightweight Premium Pashmina" />
             </div>
-            <div class="field">
-              <label>Size</label>
-              <input id="aSize" type="text" value="90 x 45 inch" />
-            </div>
           </div>
 
           <div style="margin:12px 0 8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
@@ -1108,7 +1104,7 @@
 
   <script>
     const WA_NUMBER = "923157867635";
-    const LOCAL_STORAGE_KEY = "maria_shawl_catalog_v2";
+    const LOCAL_STORAGE_KEY = "maria_shawl_catalog_v3";
     const FB_CFG = window.MARIA_SHAWL_FIREBASE || {};
     const HAS_CLOUD_SYNC = Boolean(FB_CFG.apiKey && FB_CFG.projectId && FB_CFG.appId);
 
@@ -1120,7 +1116,7 @@
         badge: "3 Colors Available",
         name: "Kashmiri Pech Shawl (Full-Jaal Paisley Edition)",
         stuff: "Lightweight Premium Pashmina",
-        size: "90 x 45 inch",
+        size: "-",
         price: 5300,
         inStock: true,
         orderIndex: 1,
@@ -1137,7 +1133,7 @@
         badge: "3 Colors Available",
         name: "Kashmiri Pech Shawl (Pallo Border & Booti Edition)",
         stuff: "Lightweight Premium Pashmina",
-        size: "90 x 45 inch",
+        size: "-",
         price: 4300,
         inStock: true,
         orderIndex: 2,
@@ -1259,12 +1255,11 @@
             <div class="card-body">
               <div class="meta-line">
                 <span>Code: ${a.sku || "MS"}</span>
-                <span>Size: ${a.size || "90 x 45 inch"}</span>
+                <span>${a.category}</span>
               </div>
               <h3 class="card-title">${a.name}</h3>
               <div class="specs-box">
-                <strong>Stuff:</strong> ${a.stuff || "Lightweight Premium Pashmina"}<br />
-                <strong>Size:</strong> ${a.size || "90 x 45 inch"} &middot; Full Winter Wrap
+                <strong>Stuff:</strong> ${a.stuff || "Lightweight Premium Pashmina"}
               </div>
               <div class="color-section-label">Selected Color: <span style="text-decoration:underline;">${activeColor.name}</span></div>
               <div class="color-swatches">
@@ -1494,7 +1489,6 @@
       document.getElementById("aPrice").value = "";
       document.getElementById("aSku").value = "";
       document.getElementById("aStuff").value = "Lightweight Premium Pashmina";
-      document.getElementById("aSize").value = "90 x 45 inch";
       editorColors = [
         { name: "", hex: "#6e141d", image: "" },
         { name: "", hex: "#1f3050", image: "" }
@@ -1513,7 +1507,6 @@
       document.getElementById("aPrice").value = a.price || "";
       document.getElementById("aSku").value = a.sku || "";
       document.getElementById("aStuff").value = a.stuff || "Lightweight Premium Pashmina";
-      document.getElementById("aSize").value = a.size || "90 x 45 inch";
       editorColors = JSON.parse(JSON.stringify(a.colors || []));
       renderColorRows();
       document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
@@ -1525,7 +1518,7 @@
       const price = parseInt(document.getElementById("aPrice").value, 10);
       const sku = (document.getElementById("aSku").value || ("MS-" + Math.floor(1000 + Math.random() * 9000))).trim();
       const stuff = (document.getElementById("aStuff").value || "Lightweight Premium Pashmina").trim();
-      const size = (document.getElementById("aSize").value || "90 x 45 inch").trim();
+      const size = "-";
       const editId = document.getElementById("editArticleId").value;
 
       if (!name || !price || price <= 0 || price > 500000) {

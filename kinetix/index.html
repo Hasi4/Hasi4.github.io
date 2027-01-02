@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinetix Digital | Express WhatsApp Stores &amp; Business Websites in Pakistan</title>
+  <meta name="description" content="Kinetix Digital builds fast, custom WhatsApp online stores, mobile admin panels, branded QR cards, and business websites across Pakistan &amp; Worldwide with ZERO monthly fees." />
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <script src="kinetix-config.js?v=1"></script>
+  <style>
+    :root {
+      --bg: #071024;
+      --bg-alt: #0c1936;
+      --card: #0f2042;
+      --card-hi: #142a55;
+      --text: #f8fafc;
+      --muted: #9fb0cc;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --gold: #e5b94c;
+      --gold-soft: rgba(229, 185, 76, 0.14);
+      --border: rgba(229, 185, 76, 0.22);
+      --border-soft: rgba(255, 255, 255, 0.09);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+
+    /* Top Bar */
+    .top-strip {
+      background: linear-gradient(90deg, #064e3b, #059669, #064e3b);
+      color: #ecfdf5;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      letter-spacing: 0.3px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 16, 36, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid var(--gold);
+      object-fit: cover;
+    }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: none;
+      gap: 24px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a { text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--gold); }
+    @media (min-width: 820px) { .nav-links { display: flex; } }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 0;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #f3ce6d, #d4a02b);
+      color: #071024;
+      box-shadow: 0 8px 24px rgba(229, 185, 76, 0.25);
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: rgba(229, 185, 76, 0.12); }
+
+    /* Hero */
+    .hero {
+      padding: 54px 0 42px;
+      position: relative;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(16, 185, 129, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 20%, rgba(229, 185, 76, 0.15), transparent 40%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    @media (min-width: 880px) {
+      .hero-grid { grid-template-columns: 1.15fr 0.85fr; }
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 16px;
+      letter-spacing: -0.6px;
+    }
+    .hero h1 span {
+      color: var(--gold);
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+    }
+    .hero p {
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .trust-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 520px;
+    }
+    .stat-box {
+      background: rgba(15, 32, 66, 0.72);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--emerald);
+      line-height: 1.2;
+    }
+    .stat-lbl { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+    .hero-visual {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .hero-visual img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .hero-visual-bar {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border-soft);
+      font-size: 12.5px;
+    }
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+    .live-dot::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    /* Sections */
+    section.sec { padding: 54px 0; }
+    .sec-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+    .sec-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .sec-head h2 {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    .sec-head p { font-size: 14.5px; color: var(--muted); }
+
+    /* Portfolio / Case Study */
+    .featured-case {
+      background: linear-gradient(145deg, var(--card), #0b1834);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    @media (min-width: 840px) {
+      .featured-case { grid-template-columns: 1.15fr 0.85fr; padding: 30px; }
+    }
+    .case-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .featured-case h3 { font-size: 25px; font-weight: 800; margin-bottom: 8px; }
+    .featured-case p { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+    .feat-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+    }
+    @media (min-width: 560px) { .feat-list { grid-template-columns: 1fr 1fr; } }
+    .feat-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+    .feat-list li span { color: var(--emerald); font-weight: 800; }
+    .case-preview-card {
+      background: #f4df1e;
+      color: #1a1a1a;
+      border-radius: 18px;
+      padding: 18px;
+      border: 2px solid #e5b94c;
+      text-align: center;
+    }
+    .case-preview-card img {
+      width: 100%;
+      max-height: 290px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .demo-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .demo-card h4 { font-size: 18px; font-weight: 800; }
+    .demo-card p { font-size: 13.5px; color: var(--muted); flex: 1; }
+    .demo-meta { font-size: 11.5px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.8px; }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .price-card.popular {
+      background: linear-gradient(160deg, #132954, #0d1d3e);
+      border: 2px solid var(--gold);
+      box-shadow: 0 18px 46px rgba(229, 185, 76, 0.14);
+    }
+    .pop-pill {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--gold);
+      color: #071024;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .p-name { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .p-amount { font-size: 32px; font-weight: 800; color: var(--gold); line-height: 1.1; }
+    .p-note { font-size: 12px; color: var(--emerald); font-weight: 700; margin-bottom: 16px; }
+    .p-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13.5px;
+      color: #dbe6f7;
+      margin-bottom: 22px;
+      flex: 1;
+    }
+    .p-list li::before { content: "✓ "; color: var(--emerald); font-weight: 800; }
+
+    /* Process */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .step-card {
+      background: var(--bg-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .step-card h4 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .step-card p { font-size: 13px; color: var(--muted); }
+
+    /* Inquiry / Quote Builder */
+    .quote-box {
+      background: linear-gradient(145deg, var(--card), #0b1936);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border-soft);
+      background: rgba(7, 16, 36, 0.85);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      background: #050b1a;
+      padding: 36px 0 28px;
+      text-align: center;
+    }
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .soc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .soc-pill:hover { border-color: var(--gold); color: var(--gold); }
+    .soc-pill.hidden { display: none; }
+    .foot-note { font-size: 12.5px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    Express WhatsApp Stores &amp; Business Websites &middot; 24-Hour Delivery &middot; ZERO Monthly Fees
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <img src="images/logo.jpg" alt="Kinetix Digital Logo" />
+        <div>
+          <div class="brand-title">KINETIX DIGITAL</div>
+          <div class="brand-sub">Web &amp; Store Studio</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#portfolio">Live Work</a>
+        <a href="#packages">Packages</a>
+        <a href="#process">How It Works</a>
+        <a href="#contact">Get Free Demo</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary" style="padding:9px 16px;font-size:12.5px;">Get Your Store &rarr;</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Trusted Digital Studio &middot; Pakistan &amp; Worldwide</div>
+          <h1>Turn Your Shop Into a <span>24/7 Online Store</span> in 24 Hours</h1>
+          <p>Stop sending 50 photos manually in WhatsApp chats. We build custom-branded online stores with multi-color photo switching, a private mobile Admin Panel, branded counter QR cards, and direct WhatsApp ordering &mdash; with <strong>Rs. 0 monthly fees</strong>.</p>
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary">Request Your Free Live Demo &rarr;</a>
+            <a href="#portfolio" class="btn btn-outline">View Live Client Stores</a>
+          </div>
+          <div class="trust-stats">
+            <div class="stat-box">
+              <div class="stat-val">24–48h</div>
+              <div class="stat-lbl">Express Delivery</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">Rs. 0/mo</div>
+              <div class="stat-lbl">No Monthly Fees</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">100%</div>
+              <div class="stat-lbl">Mobile Admin Control</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="images/cover.jpg" alt="Kinetix Digital Studio" />
+          <div class="hero-visual-bar">
+            <span class="live-dot">Accepting New Projects</span>
+            <span style="color:var(--gold);font-weight:700;">Starting Rs. 7,500</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE PORTFOLIO -->
+    <section id="portfolio" class="sec">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">Real Live Projects</span>
+          <h2>Don't Take Our Word For It &mdash; Test Our Live Stores</h2>
+          <p>Click any project below to experience the speed, color switching, mobile layout, and 1-tap WhatsApp checkout on your own phone.</p>
+        </div>
+
+        <!-- Real Flagship Client Case Study: Maria Shawl Quetta -->
+        <div class="featured-case">
+          <div>
+            <span class="case-badge">Live Client Project &middot; Quetta, Pakistan</span>
+            <h3>Maria Shawl Quetta &mdash; House of the Handcraft</h3>
+            <p>A complete digital transformation for Quetta's traditional Pashmina &amp; handmade shawl house. Styled 100% to match their iconic yellow-and-black shopping bag, with zero monthly fees and worldwide ordering.</p>
+            <ul class="feat-list">
+              <li><span>✓</span> Custom Handbag-Matched Brand Theme &amp; SVG Emblem</li>
+              <li><span>✓</span> Multi-Color Swatch Switcher Per Article</li>
+              <li><span>✓</span> Private Google Sign-In Mobile Admin Panel</li>
+              <li><span>✓</span> Direct Gallery Upload &amp; Live Cloud Sync</li>
+              <li><span>✓</span> Pakistan FREE Delivery + Worldwide Checkout</li>
+              <li><span>✓</span> Print-Ready Branded Counter QR Standee Card</li>
+            </ul>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a href="https://hasi4.github.io/maria-shawl/" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Open Live Store &rarr;</a>
+              <a href="https://hasi4.github.io/maria-shawl/images/maria-shawl-qr-final.png" target="_blank" rel="noopener noreferrer" class="btn btn-outline">View Branded QR Card</a>
+            </div>
+          </div>
+          <div class="case-preview-card">
+            <img src="https://hasi4.github.io/maria-shawl/images/maria-shawl-qr-final.png" alt="Maria Shawl Quetta Live Branded QR Card" />
+            <div style="font-size:12.5px;font-weight:800;">Live Store + Matching Counter QR Card Delivered</div>
+          </div>
+        </div>
+
+        <!-- Additional Live Demos -->
+        <div class="demo-grid">
+          <div class="demo-card">
+            <div class="demo-meta">Boutique &amp; Fashion Store</div>
+            <h4>Dream Fashions Online Catalog</h4>
+            <p>Clean mobile-first boutique storefront with instant category filters, cart counter, and direct WhatsApp order checkout for Pakistani clothing brands.</p>
+            <a href="https://hasi4.github.io/dream-fashions.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width:100%;">Preview Live Demo &rarr;</a>
+          </div>
+          <div class="demo-card">
+            <div class="demo-meta">Express Retail Storefront</div>
+            <h4>Express Multi-Category Shop</h4>
+            <p>Fast-loading WhatsApp e-commerce template built for footwear, cosmetics, perfumes, electronics, and local wholesale shops.</p>
+            <a href="https://hasi4.github.io/pk-store-demo.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width:100%;">Preview Live Demo &rarr;</a>
+          </div>
+          <div class="demo-card">
+            <div class="demo-meta">Custom Business &amp; International</div>
+            <h4>Clinics, Restaurants &amp; Service Brands</h4>
+            <p>High-converting websites, digital QR menus, booking pages, and brand landing pages tailored for local and overseas businesses.</p>
+            <a href="#contact" class="btn btn-outline" style="width:100%;">Ask For Custom Demo &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section id="packages" class="sec" style="background:rgba(12,25,54,0.45);">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">Transparent One-Time Pricing</span>
+          <h2>One-Time Payment. Zero Monthly Subscriptions.</h2>
+          <p>Why pay Rs. 8,000–15,000 every single month on Shopify when you can own a custom-branded WhatsApp store for one simple payment?</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="p-name">Starter WhatsApp Store</div>
+            <div class="p-amount">Rs. 7,500</div>
+            <div class="p-note">One-Time Payment &middot; Rs. 0 Monthly Fee</div>
+            <ul class="p-list">
+              <li>Custom Theme Matching Your Brand Logo</li>
+              <li>Up to 15 Products with Multi-Color Photos</li>
+              <li>Direct 1-Tap WhatsApp Order Checkout</li>
+              <li>Instagram, TikTok &amp; Facebook Integration</li>
+              <li>Print-Ready Shop QR Code Card</li>
+              <li>Fast 24-Hour Delivery</li>
+            </ul>
+            <button type="button" class="btn btn-outline" style="width:100%;" onclick="selectPackage('Starter WhatsApp Store (Rs. 7,500)')">Choose Starter &rarr;</button>
+          </div>
+
+          <div class="price-card popular">
+            <span class="pop-pill">Most Popular</span>
+            <div class="p-name">Pro Store + Mobile Admin Panel</div>
+            <div class="p-amount">Rs. 12,000</div>
+            <div class="p-note">One-Time Payment &middot; Full Owner Control</div>
+            <ul class="p-list">
+              <li>Everything in Starter Store</li>
+              <li>Private Mobile Admin Panel (Google Sign-In Locked)</li>
+              <li>Add Unlimited Articles &amp; Up to 6 Colors From Phone Gallery</li>
+              <li>Edit Prices, Mark Sold Out, or Delete Anytime Live</li>
+              <li>Pakistan + Worldwide Order Checkout Setup</li>
+              <li>Luxury Branded Counter QR Standee + Plain QR</li>
+              <li>Priority WhatsApp Support &amp; Setup Training</li>
+            </ul>
+            <button type="button" class="btn btn-gold" style="width:100%;" onclick="selectPackage('Pro Store + Mobile Admin Panel (Rs. 12,000)')">Choose Pro Package &rarr;</button>
+          </div>
+
+          <div class="price-card">
+            <div class="p-name">Custom Business / Brand Site</div>
+            <div class="p-amount">Rs. 20,000+</div>
+            <div class="p-note">Tailored For Growing Brands &amp; Overseas Clients</div>
+            <ul class="p-list">
+              <li>Multi-Page Custom Brand Website</li>
+              <li>Custom Domain Setup (.com / .pk)</li>
+              <li>Booking Forms, Lead Capture &amp; Google Maps</li>
+              <li>SEO Optimization &amp; Speed Tuning</li>
+              <li>Social Media Launch Graphics Pack</li>
+              <li>Dedicated Support</li>
+            </ul>
+            <button type="button" class="btn btn-outline" style="width:100%;" onclick="selectPackage('Custom Business / Brand Site (Rs. 20,000+)')">Request Custom Quote &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="sec">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">Simple 3-Step Process</span>
+          <h2>From Your Shop Photos to Live Store in 24 Hours</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h4>Share Your Brand &amp; Photos</h4>
+            <p>Send us your logo (or shopping bag photo), 3–5 product photos, prices, and your WhatsApp number.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h4>Preview Your Live Demo</h4>
+            <p>We design your custom theme, multi-color switcher, and private mobile admin panel so you can test everything on your own phone.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h4>Launch &amp; Share Your QR</h4>
+            <p>Put your live link in your Instagram/TikTok/WhatsApp bio and print your branded QR card for your shop counter and parcels.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE / CONTACT -->
+    <section id="contact" class="sec" style="padding-top:16px;">
+      <div class="container">
+        <div class="quote-box">
+          <div class="sec-head" style="margin-bottom:22px;">
+            <span class="sec-tag">Start Your Project</span>
+            <h2>Get Your Custom Store Demo</h2>
+            <p>Fill in your business details below and send your inquiry directly to Kinetix Digital.</p>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Your Name *</label>
+              <input id="qName" type="text" placeholder="e.g., Bilal / Ayesha" />
+            </div>
+            <div class="field">
+              <label>Business / Shop Name *</label>
+              <input id="qShop" type="text" placeholder="e.g., Royal Shawls / Karachi Boutique" />
+            </div>
+            <div class="field">
+              <label>City / Country</label>
+              <input id="qCity" type="text" placeholder="e.g., Quetta, Lahore, Karachi, UK, UAE" />
+            </div>
+            <div class="field">
+              <label>Select Package *</label>
+              <select id="qPkg">
+                <option value="Pro Store + Mobile Admin Panel (Rs. 12,000)">Pro Store + Mobile Admin Panel (Rs. 12,000)</option>
+                <option value="Starter WhatsApp Store (Rs. 7,500)">Starter WhatsApp Store (Rs. 7,500)</option>
+                <option value="Custom Business / Brand Site (Rs. 20,000+)">Custom Business / Brand Site (Rs. 20,000+)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button id="sendInquiryBtn" type="button" class="btn btn-primary" style="flex:1;min-width:220px;" onclick="sendInquiry()">
+              Send Inquiry on WhatsApp &rarr;
+            </button>
+            <button type="button" class="btn btn-outline" onclick="sendEmailInquiry()">
+              Send via Email
+            </button>
+          </div>
+          <div id="quoteFeedback" style="margin-top:10px;font-size:12.5px;color:var(--emerald);text-align:center;font-weight:600;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <img src="images/logo.jpg" alt="Kinetix Digital" style="width:54px;height:54px;border-radius:14px;border:1.5px solid var(--gold);margin-bottom:8px;" />
+      <div style="font-size:18px;font-weight:800;letter-spacing:0.6px;">KINETIX DIGITAL</div>
+      <div style="font-size:12.5px;color:var(--gold);font-weight:700;margin-top:2px;">Express WhatsApp Stores &middot; Mobile Admin Panels &middot; Business Websites</div>
+
+      <div id="footerSocials" class="social-row">
+        <a id="socIg" class="soc-pill hidden" href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a id="socTt" class="soc-pill hidden" href="#" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a id="socFb" class="soc-pill hidden" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a id="socX" class="soc-pill hidden" href="#" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
+        <a id="socLi" class="soc-pill hidden" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="soc-pill" href="mailto:rindhaseeb4@gmail.com">rindhaseeb4@gmail.com</a>
+      </div>
+
+      <div class="foot-note">
+        &copy; 2027 Kinetix Digital &middot; Serving Businesses Across Pakistan &amp; Worldwide
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CFG = window.KINETIX_CONFIG || {};
+
+    function selectPackage(pkgName) {
+      const sel = document.getElementById("qPkg");
+      sel.value = pkgName;
+      document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function buildInquiryText() {
+      const name = (document.getElementById("qName").value || "Business Owner").trim();
+      const shop = (document.getElementById("qShop").value || "My Business").trim();
+      const city = (document.getElementById("qCity").value || "Pakistan").trim();
+      const pkg = document.getElementById("qPkg").value;
+      return [
+        "Assalam o Alaikum Kinetix Digital!",
+        "",
+        "I want to get an online store / website built for my business:",
+        `Name: ${name}`,
+        `Business: ${shop}`,
+        `City/Country: ${city}`,
+        `Package: ${pkg}`,
+        "",
+        "Please share details for my free demo."
+      ].join("\n");
+    }
+
+    function sendInquiry() {
+      const msg = buildInquiryText();
+      const num = (CFG.whatsappNumber || "").replace(/[^0-9]/g, "");
+      if (num) {
+        window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      } else {
+        window.location.href = `mailto:${CFG.email || "rindhaseeb4@gmail.com"}?subject=${encodeURIComponent("New Store Inquiry - Kinetix Digital")}&body=${encodeURIComponent(msg)}`;
+      }
+      document.getElementById("quoteFeedback").textContent = "Inquiry prepared! Thank you for reaching out to Kinetix Digital.";
+    }
+
+    function sendEmailInquiry() {
+      const msg = buildInquiryText();
+      window.location.href = `mailto:${CFG.email || "rindhaseeb4@gmail.com"}?subject=${encodeURIComponent("New Store Inquiry - Kinetix Digital")}&body=${encodeURIComponent(msg)}`;
+    }
+
+    (function hydrateConfig() {
+      const soc = CFG.socials || {};
+      const map = [
+        ["socIg", soc.instagram],
+        ["socTt", soc.tiktok],
+        ["socFb", soc.facebook],
+        ["socX", soc.x],
+        ["socLi", soc.linkedin]
+      ];
+      map.forEach(([id, url]) => {
+        const el = document.getElementById(id);
+        if (el && url) {
+          el.href = url;
+          el.classList.remove("hidden");
+        }
+      });
+      if (!CFG.whatsappNumber) {
+        document.getElementById("sendInquiryBtn").textContent = "Send Inquiry to Kinetix Digital →";
+      }
+    })();
+  </script>
+</body>
+</html>
